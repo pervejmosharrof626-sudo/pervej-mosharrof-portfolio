@@ -15,8 +15,10 @@ export default function Home() {
   return (
     <div className="flex flex-col w-full">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-white pt-20 pb-24 md:pt-32 md:pb-32">
-        <div className="container mx-auto px-4 md:px-6">
+      <section className="relative overflow-hidden bg-white bg-hero-mesh pt-20 pb-24 md:pt-32 md:pb-32">
+        {/* Subtle grid pattern, masked toward center */}
+        <div className="absolute inset-0 bg-grid-soft pointer-events-none" aria-hidden="true" />
+        <div className="container mx-auto px-4 md:px-6 relative">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
             <motion.div 
               className="flex flex-col space-y-8"
@@ -67,7 +69,12 @@ export default function Home() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <div className="relative aspect-[4/5] md:aspect-square lg:aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl bg-muted">
+              {/* Soft conic aura behind the portrait */}
+              <div
+                className="absolute -inset-6 portrait-aura rounded-[2rem] -z-10 pointer-events-none"
+                aria-hidden="true"
+              />
+              <div className="relative aspect-[4/5] md:aspect-square lg:aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl bg-muted ring-1 ring-black/5">
                 {/* Accent border effect */}
                 <div className="absolute inset-0 border-4 border-white/20 z-10 rounded-2xl mix-blend-overlay pointer-events-none"></div>
                 <div className="absolute bottom-0 left-0 w-full h-1.5 flex z-20">
@@ -157,7 +164,7 @@ export default function Home() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
               >
-                <Card className="h-full bg-white border shadow-sm hover:shadow-md transition-shadow">
+                <Card className="h-full bg-white border card-lift">
                   <CardContent className="p-6">
                     <div className="w-10 h-10 rounded-lg bg-[var(--google-red)]/10 flex items-center justify-center mb-4">
                       <problem.icon className="w-5 h-5 text-[var(--google-red)]" />
@@ -237,8 +244,8 @@ export default function Home() {
       </section>
 
       {/* Results Section */}
-      <section className="py-24 bg-gray-900 text-white">
-        <div className="container mx-auto px-4 md:px-6">
+      <section className="py-24 bg-cta-mesh text-white relative overflow-hidden">
+        <div className="container mx-auto px-4 md:px-6 relative">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight mb-4">
               Numbers That Speak for Themselves
@@ -257,7 +264,7 @@ export default function Home() {
             ].map((item, i) => (
               <motion.div 
                 key={i}
-                className="bg-gray-800/50 border border-gray-700 rounded-xl p-8 text-center"
+                className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-8 text-center hover:bg-white/[0.07] hover:border-white/20 transition-colors"
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
@@ -310,7 +317,7 @@ export default function Home() {
                     transition={{ duration: 0.5, delay: i * 0.08 }}
                     className={i === 0 ? "md:col-span-2 lg:col-span-2" : ""}
                   >
-                    <Card className="h-full overflow-hidden bg-white border shadow-sm hover:shadow-lg transition-shadow">
+                    <Card className="h-full overflow-hidden bg-white border card-lift">
                       <div className="relative aspect-[16/9] bg-gray-50 overflow-hidden border-b">
                         <img
                           src={item.src}
@@ -355,7 +362,7 @@ export default function Home() {
       <section className="py-24 bg-white">
         <div className="container mx-auto px-4 md:px-6">
           <motion.div 
-            className="bg-gray-50 border rounded-3xl p-10 md:p-16 text-center max-w-4xl mx-auto relative overflow-hidden"
+            className="bg-cta-mesh text-white rounded-3xl p-10 md:p-16 text-center max-w-4xl mx-auto relative overflow-hidden shadow-2xl"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -367,15 +374,15 @@ export default function Home() {
               <div className="flex-1 bg-[var(--google-yellow)]" />
               <div className="flex-1 bg-[var(--google-green)]" />
             </div>
-            <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-6">
+            <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight mb-6">
               Ready to Scale Your Lead Generation?
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-10">
+            <p className="text-lg text-white/70 max-w-2xl mx-auto mb-10">
               Book a free strategy call today. We'll analyze your current approach, identify missed opportunities, and map out a custom plan for your business. No obligations.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <Link href="/free-audit">
-                <Button size="lg" className="w-full sm:w-auto h-14 px-8 text-base font-medium shadow-md">
+                <Button size="lg" className="w-full sm:w-auto h-14 px-8 text-base font-medium shadow-lg">
                   Book a Free Strategy Call
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
