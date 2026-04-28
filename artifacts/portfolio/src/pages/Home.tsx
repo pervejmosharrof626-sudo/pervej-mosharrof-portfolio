@@ -3,6 +3,11 @@ import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, TrendingUp, Target, Search, BarChart3 } from "lucide-react";
 import portrait from "@/assets/pervej-portrait.png";
+import result01 from "@/assets/results/result-01.png";
+import result02 from "@/assets/results/result-02.jpg";
+import result03 from "@/assets/results/result-03.jpg";
+import result04 from "@/assets/results/result-04.jpg";
+import result05 from "@/assets/results/result-05.jpg";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -80,7 +85,7 @@ export default function Home() {
               
               {/* Floating stat card */}
               <motion.div 
-                className="absolute -bottom-6 -left-6 md:-left-12 bg-white p-4 rounded-xl shadow-xl border hidden sm:block"
+                className="absolute bottom-6 left-6 bg-white/95 backdrop-blur-sm p-4 rounded-xl shadow-xl border z-30 hidden sm:block"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.5 }}
@@ -267,6 +272,82 @@ export default function Home() {
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Portfolio / Real Account Results */}
+      <section className="py-24 bg-white border-t">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold border-transparent bg-secondary text-secondary-foreground mb-4">
+              <span className="w-2 h-2 rounded-full bg-[var(--google-green)] mr-2"></span>
+              Live Account Snapshots
+            </div>
+            <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-4">
+              Real Results From Real Campaigns
+            </h2>
+            <p className="text-lg text-muted-foreground">
+              Direct screenshots from Google Ads accounts I've personally managed — clicks, conversions, and spend that speak for themselves.
+            </p>
+          </div>
+
+          {(() => {
+            const items = [
+              { src: result02, title: "Enterprise Search Account", metrics: ["233K Clicks", "35.2M Impressions", "$94.2K Managed"], accent: "var(--google-blue)" },
+              { src: result01, title: "High-Volume Lead Campaign", metrics: ["52.3K Clicks", "6.1M Impressions", "£37.1K Managed"], accent: "var(--google-red)" },
+              { src: result04, title: "Long-Term Performance Account", metrics: ["23.4K Clicks", "1.8K Conversions", "$3.96 Avg. CPC"], accent: "var(--google-yellow)" },
+              { src: result03, title: "Conversion-Focused Optimization", metrics: ["29% Conv. Rate", "96 Conversions", "$27.21 Cost / Conv."], accent: "var(--google-green)" },
+              { src: result05, title: "Lean Local Service Campaign", metrics: ["101 Clicks", "1 Conversion", "$36.45 Daily Budget"], accent: "var(--google-blue)" },
+            ];
+            return (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {items.map((item, i) => (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: i * 0.08 }}
+                    className={i === 0 ? "md:col-span-2 lg:col-span-2" : ""}
+                  >
+                    <Card className="h-full overflow-hidden bg-white border shadow-sm hover:shadow-lg transition-shadow">
+                      <div className="relative aspect-[16/9] bg-gray-50 overflow-hidden border-b">
+                        <img
+                          src={item.src}
+                          alt={item.title}
+                          className="w-full h-full object-cover object-top"
+                          loading="lazy"
+                        />
+                        <div
+                          className="absolute top-0 left-0 w-full h-1"
+                          style={{ backgroundColor: item.accent }}
+                        />
+                      </div>
+                      <CardContent className="p-5">
+                        <h3 className="font-display text-base font-semibold text-foreground mb-3">
+                          {item.title}
+                        </h3>
+                        <div className="flex flex-wrap gap-2">
+                          {item.metrics.map((m, mi) => (
+                            <span
+                              key={mi}
+                              className="inline-flex items-center text-xs font-medium px-2.5 py-1 rounded-full bg-secondary text-secondary-foreground"
+                            >
+                              {m}
+                            </span>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </motion.div>
+                ))}
+              </div>
+            );
+          })()}
+
+          <p className="text-center text-xs text-muted-foreground mt-8 max-w-2xl mx-auto">
+            Account names, client identifiers, and sensitive details are intentionally hidden to protect client confidentiality.
+          </p>
         </div>
       </section>
 
