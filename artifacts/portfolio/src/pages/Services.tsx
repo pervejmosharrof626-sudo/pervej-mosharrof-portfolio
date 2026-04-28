@@ -55,9 +55,7 @@ export default function Services() {
       includes: [
         "Google Tag Manager (GTM) configuration",
         "Google Analytics 4 (GA4) integration",
-        "Form submission & phone call tracking",
-        "Offline conversion imports (CRM integration)",
-        "Custom dashboard creation in Looker Studio"
+        "Form submission & phone call tracking"
       ],
       outcome: "100% confidence in your data, allowing for algorithmic bidding and precise ROI calculation."
     },
