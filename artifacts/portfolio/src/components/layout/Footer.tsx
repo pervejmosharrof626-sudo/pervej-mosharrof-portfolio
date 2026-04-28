@@ -33,7 +33,10 @@ export function Footer() {
             <ul className="space-y-2.5">
               <li><Link href="/contact" className="text-sm text-muted-foreground hover:text-primary transition-colors">Contact Form</Link></li>
               <li><Link href="/free-audit" className="text-sm text-primary font-medium hover:underline">Free Audit</Link></li>
-              <li><a href="https://linkedin.com/in/pervej-mosharrof" target="_blank" rel="noreferrer" className="text-sm text-muted-foreground hover:text-primary transition-colors">LinkedIn</a></li>
+              <li><a href="https://www.linkedin.com/in/pervejmosharrof" target="_blank" rel="noreferrer" className="text-sm text-muted-foreground hover:text-primary transition-colors">LinkedIn</a></li>
+              <li><a href="https://wa.me/message/VQAMD2MMFLTHI1" target="_blank" rel="noreferrer" className="text-sm text-muted-foreground hover:text-primary transition-colors">WhatsApp</a></li>
+              <li><a href="https://calendly.com/pervejmosharrof626/new-meeting" target="_blank" rel="noreferrer" className="text-sm text-muted-foreground hover:text-primary transition-colors">Calendly</a></li>
+              <li><a href="mailto:pervejmosharrof626@gmail.com" className="text-sm text-muted-foreground hover:text-primary transition-colors">Email</a></li>
             </ul>
           </div>
         </div>

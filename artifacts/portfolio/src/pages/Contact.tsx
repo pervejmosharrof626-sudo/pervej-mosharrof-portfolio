@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { Mail, MessageCircle, Phone, Linkedin, CheckCircle2, ArrowRight, MapPin } from "lucide-react";
+import { Mail, MessageCircle, Calendar, Linkedin, CheckCircle2, ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -46,25 +46,33 @@ export default function Contact() {
       icon: MessageCircle,
       title: "WhatsApp",
       description: "Fastest way to reach me",
-      link: "https://wa.me/PLACEHOLDER",
+      link: "https://wa.me/message/VQAMD2MMFLTHI1",
       label: "Message on WhatsApp",
       color: "var(--google-green)"
+    },
+    {
+      icon: Calendar,
+      title: "Calendly",
+      description: "Book a free strategy call",
+      link: "https://calendly.com/pervejmosharrof626/new-meeting",
+      label: "Schedule a meeting",
+      color: "var(--google-red)"
     },
     {
       icon: Mail,
       title: "Email",
       description: "For detailed inquiries",
-      link: "mailto:hello@pervejmosharrof.com",
-      label: "hello@pervejmosharrof.com",
+      link: "mailto:pervejmosharrof626@gmail.com",
+      label: "pervejmosharrof626@gmail.com",
       color: "var(--google-blue)"
     },
     {
       icon: Linkedin,
       title: "LinkedIn",
       description: "Connect professionally",
-      link: "https://linkedin.com/in/pervej-mosharrof",
+      link: "https://www.linkedin.com/in/pervejmosharrof",
       label: "View Profile",
-      color: "var(--google-blue)"
+      color: "var(--google-yellow)"
     }
   ];
 
