@@ -1,0 +1,181 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { ArrowRight, Target, TrendingUp, Search, BarChart3, CheckCircle2 } from "lucide-react";
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { BrandBar } from "@/components/ui/BrandBar";
+
+export default function CaseStudies() {
+  const caseStudies = [
+    {
+      id: "hvac",
+      client: "HVAC Company — Dallas, TX",
+      industry: "Home Services",
+      color: "var(--google-blue)",
+      problem: "The client was spending $8,000/month on Google Ads but generating less than 15 leads. Their cost-per-lead (CPL) was over $500, making the channel unprofitable. They were bidding on broad match terms like 'air conditioning' which brought in irrelevant traffic from people looking for DIY repair tips.",
+      solution: "We completely restructured the account. Moved to Exact and Phrase match keywords with high commercial intent (e.g., 'emergency AC repair Dallas'). Implemented a rigorous negative keyword list to filter out DIYers. Built dedicated, high-converting landing pages for different services instead of sending traffic to the homepage.",
+      results: [
+        { label: "Cost Per Lead", value: "-68%", text: "Decreased from $533 to $170" },
+        { label: "Lead Volume", value: "3.2x", text: "Increased from 15 to 48 leads/month" },
+        { label: "Conversion Rate", value: "24%", text: "Landing page conversion rate" }
+      ]
+    },
+    {
+      id: "dental",
+      client: "Family Dental Clinic — Seattle, WA",
+      industry: "Healthcare",
+      color: "var(--google-green)",
+      problem: "A growing dental practice needed more high-value patients (implants, Invisalign, cosmetic dentistry). Their previous agency was generating leads, but they were mostly for low-margin services or Medicare patients which the clinic didn't accept.",
+      solution: "Shifted budget away from generic 'dentist near me' keywords to high-value specific treatments. Created separate campaigns for Implants and Invisalign. Set up offline conversion tracking to feed actual patient revenue data back into Google Ads, allowing the algorithm to optimize for value rather than just lead volume.",
+      results: [
+        { label: "High-Value Leads", value: "+145%", text: "Increase in implant/cosmetic inquiries" },
+        { label: "ROAS", value: "4.8x", text: "Return on ad spend for high-value campaigns" },
+        { label: "Patient Acquisition Cost", value: "-42%", text: "Reduction in CAC for premium services" }
+      ]
+    },
+    {
+      id: "cleaning",
+      client: "Commercial Cleaning — Chicago, IL",
+      industry: "B2B Services",
+      color: "var(--google-red)",
+      problem: "A B2B commercial cleaning company was struggling to break through the noise. Their ads were competing against massive national franchises, and they were paying $40+ per click without generating consistent qualified estimates.",
+      solution: "Pivoted strategy to target specific industry niches (medical offices, schools, manufacturing). Wrote ad copy that specifically addressed the unique pain points of facility managers in those sectors. Implemented strict location targeting and bid adjustments based on the user's physical location within high-density commercial zones.",
+      results: [
+        { label: "Qualified Estimates", value: "+210%", text: "Increase in scheduled walk-throughs" },
+        { label: "Cost Per Click", value: "-35%", text: "Reduced CPC through higher Quality Scores" },
+        { label: "Close Rate", value: "38%", text: "From lead to signed annual contract" }
+      ]
+    }
+  ];
+
+  return (
+    <div className="flex flex-col w-full">
+      {/* Hero Section */}
+      <section className="bg-gray-50 py-20 border-b">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="max-w-3xl mx-auto text-center space-y-6">
+            <motion.h1 
+              className="font-display text-4xl md:text-5xl font-bold tracking-tight text-foreground"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              Real Results for Real Businesses
+            </motion.h1>
+            <motion.p 
+              className="text-lg md:text-xl text-muted-foreground leading-relaxed"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+            >
+              See how we've helped local service businesses turn unprofitable ad spend into predictable, scalable revenue streams.
+            </motion.p>
+          </div>
+        </div>
+      </section>
+
+      {/* Case Studies */}
+      <div className="bg-white">
+        {caseStudies.map((study, index) => (
+          <React.Fragment key={study.id}>
+            <section className="py-24">
+              <div className="container mx-auto px-4 md:px-6">
+                <motion.div 
+                  className="max-w-5xl mx-auto"
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-100px" }}
+                  transition={{ duration: 0.6 }}
+                >
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    {/* Left Column: Context */}
+                    <div className="lg:col-span-4 space-y-6">
+                      <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground bg-gray-50">
+                        {study.industry}
+                      </div>
+                      <h2 className="font-display text-3xl font-bold text-foreground">
+                        {study.client}
+                      </h2>
+                      
+                      <div className="pt-6 border-t space-y-6">
+                        <div>
+                          <h3 className="flex items-center gap-2 font-bold text-foreground mb-3 text-lg">
+                            <span className="w-2 h-2 rounded-full bg-[var(--google-red)] inline-block"></span>
+                            The Problem
+                          </h3>
+                          <p className="text-muted-foreground text-sm leading-relaxed">
+                            {study.problem}
+                          </p>
+                        </div>
+                        <div>
+                          <h3 className="flex items-center gap-2 font-bold text-foreground mb-3 text-lg">
+                            <span className="w-2 h-2 rounded-full bg-[var(--google-blue)] inline-block"></span>
+                            The Solution
+                          </h3>
+                          <p className="text-muted-foreground text-sm leading-relaxed">
+                            {study.solution}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Right Column: Results */}
+                    <div className="lg:col-span-8">
+                      <Card className="h-full border bg-gray-50/50 shadow-sm">
+                        <CardContent className="p-8 md:p-12 h-full flex flex-col justify-center">
+                          <h3 className="font-display text-2xl font-bold mb-10 text-center">The Results</h3>
+                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+                            {study.results.map((result, i) => (
+                              <div key={i} className="text-center">
+                                <div 
+                                  className="font-display text-4xl md:text-5xl font-bold mb-3"
+                                  style={{ color: study.color }}
+                                >
+                                  {result.value}
+                                </div>
+                                <div className="font-bold text-foreground text-sm uppercase tracking-wider mb-2">
+                                  {result.label}
+                                </div>
+                                <p className="text-sm text-muted-foreground">
+                                  {result.text}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+            </section>
+            
+            {index < caseStudies.length - 1 && (
+              <BrandBar className="h-1.5" />
+            )}
+          </React.Fragment>
+        ))}
+      </div>
+
+      {/* CTA Section */}
+      <BrandBar className="h-1.5" />
+      <section className="py-24 bg-gray-50">
+        <div className="container mx-auto px-4 md:px-6 text-center">
+          <h2 className="font-display text-3xl font-bold mb-6">Want results like these for your business?</h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-10">
+            Let's find out if we're a good fit. Book a free strategy session to discuss your current campaigns and growth goals.
+          </p>
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <Link href="/free-audit">
+              <Button size="lg" className="w-full sm:w-auto h-14 px-8 text-base font-medium shadow-md">
+                Book a Free Strategy Call
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

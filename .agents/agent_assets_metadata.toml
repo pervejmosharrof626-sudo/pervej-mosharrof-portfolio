@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "xcVbSh3Cg8NTeD0_-wdq2"
+uri = "file://artifacts/portfolio/src/assets/pervej-portrait.png"
+type = "image"
+title = "generated_image"
