@@ -14,3 +14,73 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Sends the visitor's contact form submission to the site owner via email.
+ * @summary Submit a contact form message
+ */
+export const submitContactBodyNameMin = 2;
+export const submitContactBodyNameMax = 120;
+
+export const submitContactBodyEmailMax = 200;
+
+export const submitContactBodyMessageMin = 10;
+export const submitContactBodyMessageMax = 5000;
+
+export const SubmitContactBody = zod.object({
+  name: zod
+    .string()
+    .min(submitContactBodyNameMin)
+    .max(submitContactBodyNameMax),
+  email: zod.string().email().max(submitContactBodyEmailMax),
+  message: zod
+    .string()
+    .min(submitContactBodyMessageMin)
+    .max(submitContactBodyMessageMax),
+});
+
+export const SubmitContactResponse = zod.object({
+  ok: zod.boolean(),
+});
+
+/**
+ * Sends the visitor's free Google Ads audit request to the site owner via email.
+ * @summary Submit a free audit request
+ */
+export const submitAuditBodyNameMin = 2;
+export const submitAuditBodyNameMax = 120;
+
+export const submitAuditBodyBusinessNameMin = 2;
+export const submitAuditBodyBusinessNameMax = 200;
+
+export const submitAuditBodyWebsiteMax = 300;
+
+export const submitAuditBodySpendMax = 100;
+
+export const submitAuditBodyPhoneMin = 6;
+export const submitAuditBodyPhoneMax = 40;
+
+export const submitAuditBodyEmailMax = 200;
+
+export const submitAuditBodyChallengeMin = 10;
+export const submitAuditBodyChallengeMax = 5000;
+
+export const SubmitAuditBody = zod.object({
+  name: zod.string().min(submitAuditBodyNameMin).max(submitAuditBodyNameMax),
+  businessName: zod
+    .string()
+    .min(submitAuditBodyBusinessNameMin)
+    .max(submitAuditBodyBusinessNameMax),
+  website: zod.string().max(submitAuditBodyWebsiteMax).optional(),
+  spend: zod.string().min(1).max(submitAuditBodySpendMax),
+  phone: zod.string().min(submitAuditBodyPhoneMin).max(submitAuditBodyPhoneMax),
+  email: zod.string().email().max(submitAuditBodyEmailMax),
+  challenge: zod
+    .string()
+    .min(submitAuditBodyChallengeMin)
+    .max(submitAuditBodyChallengeMax),
+});
+
+export const SubmitAuditResponse = zod.object({
+  ok: zod.boolean(),
+});

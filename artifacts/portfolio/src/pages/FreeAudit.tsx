@@ -19,6 +19,7 @@ import {
   SelectValue 
 } from "@/components/ui/select";
 import { BrandBar } from "@/components/ui/BrandBar";
+import { useSubmitAudit } from "@workspace/api-client-react";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -34,7 +35,9 @@ type FormValues = z.infer<typeof formSchema>;
 
 export default function FreeAudit() {
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [_, setLocation] = useLocation();
+  const submitAudit = useSubmitAudit();
 
   const {
     register,
@@ -55,10 +58,26 @@ export default function FreeAudit() {
   });
 
   const onSubmit = async (data: FormValues) => {
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    setIsSubmitted(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setSubmitError(null);
+    try {
+      const payload = {
+        name: data.name,
+        businessName: data.businessName,
+        spend: data.spend,
+        phone: data.phone,
+        email: data.email,
+        challenge: data.challenge,
+        ...(data.website ? { website: data.website } : {}),
+      };
+      await submitAudit.mutateAsync({ data: payload });
+      setIsSubmitted(true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err) {
+      const message =
+        (err as { data?: { error?: string } } | undefined)?.data?.error ??
+        (err instanceof Error ? err.message : "Something went wrong. Please try again.");
+      setSubmitError(message);
+    }
   };
 
   return (
@@ -230,13 +249,19 @@ export default function FreeAudit() {
                         {errors.challenge && <p className="text-xs text-red-500">{errors.challenge.message}</p>}
                       </div>
                       
+                      {submitError && (
+                        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                          {submitError}
+                        </div>
+                      )}
+
                       <Button 
                         type="submit" 
                         size="lg" 
                         className="w-full h-14 text-base font-medium"
-                        disabled={isSubmitting}
+                        disabled={isSubmitting || submitAudit.isPending}
                       >
-                        {isSubmitting ? "Submitting..." : "Request Free Audit"}
+                        {isSubmitting || submitAudit.isPending ? "Submitting..." : "Request Free Audit"}
                       </Button>
                     </form>
                   </CardContent>

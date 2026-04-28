@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: leads
+    description: Portfolio lead capture (contact form, free audit form)
 paths:
   /healthz:
     get:
@@ -24,6 +26,68 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /leads/contact:
+    post:
+      operationId: submitContact
+      tags: [leads]
+      summary: Submit a contact form message
+      description: Sends the visitor's contact form submission to the site owner via email.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactRequest"
+      responses:
+        "200":
+          description: Submission accepted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadResponse"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Server or email delivery error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /leads/audit:
+    post:
+      operationId: submitAudit
+      tags: [leads]
+      summary: Submit a free audit request
+      description: Sends the visitor's free Google Ads audit request to the site owner via email.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AuditRequest"
+      responses:
+        "200":
+          description: Submission accepted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadResponse"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Server or email delivery error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +97,73 @@ components:
           type: string
       required:
         - status
-
+    ContactRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 120
+        email:
+          type: string
+          format: email
+          maxLength: 200
+        message:
+          type: string
+          minLength: 10
+          maxLength: 5000
+      required:
+        - name
+        - email
+        - message
+    AuditRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 120
+        businessName:
+          type: string
+          minLength: 2
+          maxLength: 200
+        website:
+          type: string
+          maxLength: 300
+        spend:
+          type: string
+          minLength: 1
+          maxLength: 100
+        phone:
+          type: string
+          minLength: 6
+          maxLength: 40
+        email:
+          type: string
+          format: email
+          maxLength: 200
+        challenge:
+          type: string
+          minLength: 10
+          maxLength: 5000
+      required:
+        - name
+        - businessName
+        - spend
+        - phone
+        - email
+        - challenge
+    LeadResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+      required:
+        - ok
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error

@@ -8,3 +8,58 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface ContactRequest {
+  /**
+   * @minLength 2
+   * @maxLength 120
+   */
+  name: string;
+  /** @maxLength 200 */
+  email: string;
+  /**
+   * @minLength 10
+   * @maxLength 5000
+   */
+  message: string;
+}
+
+export interface AuditRequest {
+  /**
+   * @minLength 2
+   * @maxLength 120
+   */
+  name: string;
+  /**
+   * @minLength 2
+   * @maxLength 200
+   */
+  businessName: string;
+  /** @maxLength 300 */
+  website?: string;
+  /**
+   * @minLength 1
+   * @maxLength 100
+   */
+  spend: string;
+  /**
+   * @minLength 6
+   * @maxLength 40
+   */
+  phone: string;
+  /** @maxLength 200 */
+  email: string;
+  /**
+   * @minLength 10
+   * @maxLength 5000
+   */
+  challenge: string;
+}
+
+export interface LeadResponse {
+  ok: boolean;
+}
+
+export interface ErrorResponse {
+  error: string;
+}
