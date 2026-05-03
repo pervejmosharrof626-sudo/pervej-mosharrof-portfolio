@@ -72,6 +72,13 @@ export default function FreeAudit() {
       await submitAudit.mutateAsync({ data: payload });
       setIsSubmitted(true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.dataLayer = window.dataLayer ?? [];
+      window.dataLayer.push({
+        event: "audit_form_submitted",
+        form_type: "free_audit",
+        monthly_spend: data.spend,
+        user_email: data.email,
+      });
     } catch (err) {
       const message =
         (err as { data?: { error?: string } } | undefined)?.data?.error ??

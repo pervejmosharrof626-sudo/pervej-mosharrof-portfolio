@@ -43,6 +43,12 @@ export default function Contact() {
     try {
       await submitContact.mutateAsync({ data });
       setIsSubmitted(true);
+      window.dataLayer = window.dataLayer ?? [];
+      window.dataLayer.push({
+        event: "contact_form_submitted",
+        form_type: "contact",
+        user_email: data.email,
+      });
     } catch (err) {
       const message =
         (err as { data?: { error?: string } } | undefined)?.data?.error ??
