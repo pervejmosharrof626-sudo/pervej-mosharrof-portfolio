@@ -12,6 +12,7 @@ import FreeAudit from "@/pages/FreeAudit";
 import About from "@/pages/About";
 import CaseStudies from "@/pages/CaseStudies";
 import Contact from "@/pages/Contact";
+import ThankYou from "@/pages/ThankYou";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -36,6 +37,7 @@ function Router() {
       <Route path="/about" component={About} />
       <Route path="/case-studies" component={CaseStudies} />
       <Route path="/contact" component={Contact} />
+      <Route path="/thank-you" component={ThankYou} />
       <Route component={NotFound} />
     </Switch>
   );

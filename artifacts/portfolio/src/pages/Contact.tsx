@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
+import { useLocation } from "wouter";
 import { Mail, MessageCircle, Calendar, Linkedin, CheckCircle2, ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -24,6 +25,7 @@ export default function Contact() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const submitContact = useSubmitContact();
+  const [, setLocation] = useLocation();
 
   const {
     register,
@@ -42,13 +44,13 @@ export default function Contact() {
     setSubmitError(null);
     try {
       await submitContact.mutateAsync({ data });
-      setIsSubmitted(true);
       window.dataLayer = window.dataLayer ?? [];
       window.dataLayer.push({
         event: "contact_form_submitted",
         form_type: "contact",
         user_email: data.email,
       });
+      setLocation("/thank-you");
     } catch (err) {
       const message =
         (err as { data?: { error?: string } } | undefined)?.data?.error ??
