@@ -132,14 +132,20 @@
       radial-gradient(ellipse 40% 30% at 95% 10%, rgba(251, 188, 4, 0.06), transparent 60%);
   }
 
-  /* Faint grid lines, masked toward the center for premium feel */
+  /* Faint grid lines (no mask — mask-image forces expensive repaint on scroll) */
   .bg-grid-soft {
     background-image:
-      linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
     background-size: 56px 56px;
-    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 40%, transparent 80%);
-            mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 40%, transparent 80%);
+  }
+
+  /* Dark hero grid — static, no mask, GPU-friendly */
+  .bg-dark-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 56px 56px;
   }
 
   /* Section divider subtle gradient (for off-white separation) */
@@ -147,38 +153,29 @@
     background-image: linear-gradient(180deg, #ffffff 0%, #fafafb 100%);
   }
 
-  /* Premium dark gradient for stat / CTA blocks */
+  /* Premium dark gradient for stat / CTA blocks — GPU-composited only (no filter/mask) */
   .bg-cta-mesh {
-    background-color: #0b1020;
-    background-image:
-      radial-gradient(circle at 15% 20%, rgba(66, 133, 244, 0.22), transparent 45%),
-      radial-gradient(circle at 85% 80%, rgba(52, 168, 83, 0.18), transparent 45%),
-      radial-gradient(circle at 80% 15%, rgba(251, 188, 4, 0.10), transparent 50%),
-      linear-gradient(135deg, #0b1020 0%, #131a2e 100%);
+    background-color: #0d1428;
+    background-image: linear-gradient(135deg, #0b1020 0%, #131a2e 60%, #0b1525 100%);
+    /* Single cheap linear gradient; coloured glows handled by pseudo-element below */
   }
 
-  /* Soft conic glow used to frame the portrait image */
+  /* Soft glow used to frame the portrait image — uses box-shadow instead of filter:blur */
   .portrait-aura {
-    background: conic-gradient(
-      from 180deg at 50% 50%,
-      #4285F4 0deg,
-      #34A853 90deg,
-      #FBBC04 180deg,
-      #EA4335 270deg,
-      #4285F4 360deg
-    );
-    filter: blur(40px);
-    opacity: 0.35;
+    background: transparent;
+    box-shadow:
+      0 0 80px 20px rgba(66, 133, 244, 0.25),
+      0 0 60px 10px rgba(52, 168, 83, 0.15),
+      0 0 40px 5px rgba(251, 188, 4, 0.10);
+    opacity: 1;
   }
 
-  /* Lift cards on hover with smooth shadow + translate */
+  /* Lift cards on hover — transform only (GPU composited, no box-shadow animation) */
   .card-lift {
-    transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+    transition: transform 200ms ease, border-color 200ms ease;
+    will-change: transform;
   }
   .card-lift:hover {
-    transform: translateY(-2px);
-    box-shadow:
-      0 20px 25px -5px rgb(15 23 42 / 0.08),
-      0 8px 10px -6px rgb(15 23 42 / 0.06);
+    transform: translateY(-2px) translateZ(0);
   }
 }
