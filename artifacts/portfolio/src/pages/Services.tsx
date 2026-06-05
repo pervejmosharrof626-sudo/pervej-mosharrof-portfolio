@@ -1,18 +1,8 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { 
-  Settings, 
-  Search, 
-  Target, 
-  MousePointerClick, 
-  TrendingUp, 
-  CheckCircle2,
-  ArrowRight
-} from "lucide-react";
+import { Settings, Search, Target, MousePointerClick, TrendingUp, CheckCircle2, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { BrandBar } from "@/components/ui/BrandBar";
 
 export default function Services() {
   const services = [
@@ -27,9 +17,9 @@ export default function Services() {
         "Competitor analysis & gap identification",
         "Campaign structuring (Search, Display, Performance Max)",
         "Ad copywriting & asset creation",
-        "Negative keyword list development"
+        "Negative keyword list development",
       ],
-      outcome: "An account structured to minimize wasted spend and capture high-intent searchers from day one."
+      outcome: "An account structured to minimize wasted spend and capture high-intent searchers from day one.",
     },
     {
       id: "audit",
@@ -42,9 +32,9 @@ export default function Services() {
         "Keyword match-type & search term review",
         "Quality Score & ad relevance evaluation",
         "Conversion tracking verification",
-        "Actionable, prioritized roadmap for improvement"
+        "Actionable, prioritized roadmap for improvement",
       ],
-      outcome: "Clear visibility into why your current campaigns are failing and exact steps to fix them."
+      outcome: "Clear visibility into why your current campaigns are failing and exact steps to fix them.",
     },
     {
       id: "tracking",
@@ -55,9 +45,9 @@ export default function Services() {
       includes: [
         "Google Tag Manager (GTM) configuration",
         "Google Analytics 4 (GA4) integration",
-        "Form submission & phone call tracking"
+        "Form submission & phone call tracking",
       ],
-      outcome: "100% confidence in your data, allowing for algorithmic bidding and precise ROI calculation."
+      outcome: "100% confidence in your data, allowing for algorithmic bidding and precise ROI calculation.",
     },
     {
       id: "landing-page",
@@ -70,9 +60,9 @@ export default function Services() {
         "Conversion rate optimization (CRO) recommendations",
         "Message match alignment (Ad to Landing Page)",
         "A/B testing strategy development",
-        "Mobile experience optimization"
+        "Mobile experience optimization",
       ],
-      outcome: "Higher conversion rates, lower cost-per-lead, and better Quality Scores from Google."
+      outcome: "Higher conversion rates, lower cost-per-lead, and better Quality Scores from Google.",
     },
     {
       id: "management",
@@ -85,31 +75,28 @@ export default function Services() {
         "Continuous A/B testing of ad copy & assets",
         "Search term monitoring & negative keyword expansion",
         "Algorithmic bid strategy management (tCPA, tROAS)",
-        "Detailed monthly performance reporting & strategy calls"
+        "Detailed monthly performance reporting & strategy calls",
       ],
-      outcome: "Consistent, scalable lead generation that grows your business month over month."
-    }
+      outcome: "Consistent, scalable lead generation that grows your business month over month.",
+    },
   ];
 
   return (
-    <div className="flex flex-col w-full">
-      {/* Hero Section */}
-      <section className="bg-gray-50 py-20 border-b">
+    <div className="flex flex-col w-full bg-[#0b1020]">
+
+      {/* Hero */}
+      <section className="bg-cta-mesh py-20 border-b border-white/10">
         <div className="container mx-auto px-4 md:px-6">
           <div className="max-w-3xl mx-auto text-center space-y-6">
-            <motion.h1 
-              className="font-display text-4xl md:text-5xl font-bold tracking-tight text-foreground"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
+            <motion.h1
+              className="font-display text-4xl md:text-5xl font-bold tracking-tight text-white"
+              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
             >
               Specialized Google Ads Services
             </motion.h1>
-            <motion.p 
-              className="text-lg md:text-xl text-muted-foreground leading-relaxed"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
+            <motion.p
+              className="text-lg md:text-xl text-white/60 leading-relaxed"
+              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }}
             >
               End-to-end management, strategic audits, and technical setups designed exclusively to generate high-quality leads for service businesses.
             </motion.p>
@@ -118,11 +105,11 @@ export default function Services() {
       </section>
 
       {/* Services List */}
-      <section className="py-24 bg-white">
+      <section className="py-24 bg-[#0b1020]">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="max-w-5xl mx-auto space-y-16">
+          <div className="max-w-5xl mx-auto space-y-10">
             {services.map((service, index) => (
-              <motion.div 
+              <motion.div
                 key={service.id}
                 id={service.id}
                 className="scroll-mt-24"
@@ -131,51 +118,37 @@ export default function Services() {
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.6 }}
               >
-                <Card className="overflow-hidden border shadow-sm hover:shadow-md transition-shadow">
-                  <div className="h-1.5 w-full" style={{ backgroundColor: service.color }} />
-                  <CardContent className="p-8 md:p-10">
+                <div className="overflow-hidden bg-white/5 border border-white/10 rounded-2xl hover:bg-white/[0.07] hover:border-white/20 transition-colors">
+                  <div className="h-1 w-full" style={{ backgroundColor: service.color }} />
+                  <div className="p-8 md:p-10">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
                       <div className="lg:col-span-5 space-y-6">
-                        <div 
-                          className="w-14 h-14 rounded-xl flex items-center justify-center bg-opacity-10"
-                          style={{ backgroundColor: `${service.color}15` }}
-                        >
-                          <service.icon 
-                            className="w-7 h-7" 
-                            style={{ color: service.color }} 
-                          />
+                        <div className="w-14 h-14 rounded-xl flex items-center justify-center" style={{ backgroundColor: `${service.color}20` }}>
+                          <service.icon className="w-7 h-7" style={{ color: service.color }} />
                         </div>
                         <div>
-                          <h2 className="font-display text-2xl font-bold mb-3">{service.title}</h2>
-                          <p className="text-muted-foreground leading-relaxed">
-                            {service.description}
-                          </p>
+                          <h2 className="font-display text-2xl font-bold mb-3 text-white">{service.title}</h2>
+                          <p className="text-white/60 leading-relaxed">{service.description}</p>
                         </div>
-                        <div className="bg-gray-50 rounded-lg p-4 border">
-                          <p className="text-sm font-medium text-foreground mb-1">The Outcome:</p>
-                          <p className="text-sm text-muted-foreground">{service.outcome}</p>
+                        <div className="bg-white/5 rounded-lg p-4 border border-white/10">
+                          <p className="text-sm font-medium text-white mb-1">The Outcome:</p>
+                          <p className="text-sm text-white/50">{service.outcome}</p>
                         </div>
                       </div>
-                      
+
                       <div className="lg:col-span-7">
-                        <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-6">
-                          What's Included
-                        </h3>
+                        <h3 className="text-sm font-semibold uppercase tracking-wider text-white/40 mb-6">What's Included</h3>
                         <ul className="space-y-4">
                           {service.includes.map((item, i) => (
                             <li key={i} className="flex items-start gap-3">
-                              <CheckCircle2 
-                                className="w-5 h-5 mt-0.5 shrink-0" 
-                                style={{ color: service.color }} 
-                              />
-                              <span className="text-foreground">{item}</span>
+                              <CheckCircle2 className="w-5 h-5 mt-0.5 shrink-0" style={{ color: service.color }} />
+                              <span className="text-white/80">{item}</span>
                             </li>
                           ))}
                         </ul>
-                        
-                        <div className="mt-10 pt-6 border-t">
+                        <div className="mt-10 pt-6 border-t border-white/10">
                           <Link href={`/free-audit?service=${service.id}`}>
-                            <Button variant="outline" className="group">
+                            <Button variant="outline" className="group border-white/20 text-white/80 hover:bg-white/10 hover:text-white bg-transparent">
                               Discuss this service
                               <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
                             </Button>
@@ -183,29 +156,28 @@ export default function Services() {
                         </div>
                       </div>
                     </div>
-                  </CardContent>
-                </Card>
+                  </div>
+                </div>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-24 bg-gray-50 border-t">
+      {/* CTA */}
+      <section className="py-24 bg-[#0f1628] border-t border-white/5">
         <div className="container mx-auto px-4 md:px-6 text-center">
-          <h2 className="font-display text-3xl font-bold mb-6">Not sure which service you need?</h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-10">
+          <h2 className="font-display text-3xl font-bold mb-6 text-white">Not sure which service you need?</h2>
+          <p className="text-lg text-white/50 max-w-2xl mx-auto mb-10">
             Let's jump on a quick discovery call. I'll take a look at your current marketing efforts and recommend the highest-leverage next steps.
           </p>
           <Link href="/free-audit">
-            <Button size="lg" className="h-14 px-8 text-base font-medium shadow-md">
+            <Button size="lg" className="h-14 px-8 text-base font-semibold bg-[var(--google-blue)] hover:bg-[var(--google-blue)]/90 text-white shadow-lg shadow-blue-500/20">
               Book a Free Strategy Call
             </Button>
           </Link>
         </div>
       </section>
-      <BrandBar />
     </div>
   );
 }

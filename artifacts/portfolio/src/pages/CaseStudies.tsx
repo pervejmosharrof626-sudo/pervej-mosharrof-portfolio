@@ -1,10 +1,8 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Target, TrendingUp, Search, BarChart3, CheckCircle2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { BrandBar } from "@/components/ui/BrandBar";
 
 export default function CaseStudies() {
   const caseStudies = [
@@ -18,8 +16,8 @@ export default function CaseStudies() {
       results: [
         { label: "Cost Per Lead", value: "-68%", text: "Decreased from $533 to $170" },
         { label: "Lead Volume", value: "3.2x", text: "Increased from 15 to 48 leads/month" },
-        { label: "Conversion Rate", value: "24%", text: "Landing page conversion rate" }
-      ]
+        { label: "Conversion Rate", value: "24%", text: "Landing page conversion rate" },
+      ],
     },
     {
       id: "dental",
@@ -31,8 +29,8 @@ export default function CaseStudies() {
       results: [
         { label: "High-Value Leads", value: "+145%", text: "Increase in implant/cosmetic inquiries" },
         { label: "ROAS", value: "4.8x", text: "Return on ad spend for high-value campaigns" },
-        { label: "Patient Acquisition Cost", value: "-42%", text: "Reduction in CAC for premium services" }
-      ]
+        { label: "Patient Acquisition Cost", value: "-42%", text: "Reduction in CAC for premium services" },
+      ],
     },
     {
       id: "cleaning",
@@ -44,30 +42,27 @@ export default function CaseStudies() {
       results: [
         { label: "Qualified Estimates", value: "+210%", text: "Increase in scheduled walk-throughs" },
         { label: "Cost Per Click", value: "-35%", text: "Reduced CPC through higher Quality Scores" },
-        { label: "Close Rate", value: "38%", text: "From lead to signed annual contract" }
-      ]
-    }
+        { label: "Close Rate", value: "38%", text: "From lead to signed annual contract" },
+      ],
+    },
   ];
 
   return (
-    <div className="flex flex-col w-full">
-      {/* Hero Section */}
-      <section className="bg-gray-50 py-20 border-b">
+    <div className="flex flex-col w-full bg-[#0b1020]">
+
+      {/* Hero */}
+      <section className="bg-cta-mesh py-20 border-b border-white/10">
         <div className="container mx-auto px-4 md:px-6">
           <div className="max-w-3xl mx-auto text-center space-y-6">
-            <motion.h1 
-              className="font-display text-4xl md:text-5xl font-bold tracking-tight text-foreground"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
+            <motion.h1
+              className="font-display text-4xl md:text-5xl font-bold tracking-tight text-white"
+              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
             >
               Real Results for Real Businesses
             </motion.h1>
-            <motion.p 
-              className="text-lg md:text-xl text-muted-foreground leading-relaxed"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
+            <motion.p
+              className="text-lg md:text-xl text-white/60 leading-relaxed"
+              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }}
             >
               See how we've helped local service businesses turn unprofitable ad spend into predictable, scalable revenue streams.
             </motion.p>
@@ -76,12 +71,12 @@ export default function CaseStudies() {
       </section>
 
       {/* Case Studies */}
-      <div className="bg-white">
+      <div className="bg-[#0b1020]">
         {caseStudies.map((study, index) => (
           <React.Fragment key={study.id}>
             <section className="py-24">
               <div className="container mx-auto px-4 md:px-6">
-                <motion.div 
+                <motion.div
                   className="max-w-5xl mx-auto"
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -89,91 +84,74 @@ export default function CaseStudies() {
                   transition={{ duration: 0.6 }}
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-                    {/* Left Column: Context */}
+                    {/* Context */}
                     <div className="lg:col-span-4 space-y-6">
-                      <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground bg-gray-50">
+                      <div className="inline-flex items-center rounded-full border border-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white/50 bg-white/5">
                         {study.industry}
                       </div>
-                      <h2 className="font-display text-3xl font-bold text-foreground">
-                        {study.client}
-                      </h2>
-                      
-                      <div className="pt-6 border-t space-y-6">
+                      <h2 className="font-display text-3xl font-bold text-white">{study.client}</h2>
+
+                      <div className="pt-6 border-t border-white/10 space-y-6">
                         <div>
-                          <h3 className="flex items-center gap-2 font-bold text-foreground mb-3 text-lg">
+                          <h3 className="flex items-center gap-2 font-bold text-white mb-3 text-lg">
                             <span className="w-2 h-2 rounded-full bg-[var(--google-red)] inline-block"></span>
                             The Problem
                           </h3>
-                          <p className="text-muted-foreground text-sm leading-relaxed">
-                            {study.problem}
-                          </p>
+                          <p className="text-white/50 text-sm leading-relaxed">{study.problem}</p>
                         </div>
                         <div>
-                          <h3 className="flex items-center gap-2 font-bold text-foreground mb-3 text-lg">
+                          <h3 className="flex items-center gap-2 font-bold text-white mb-3 text-lg">
                             <span className="w-2 h-2 rounded-full bg-[var(--google-blue)] inline-block"></span>
                             The Solution
                           </h3>
-                          <p className="text-muted-foreground text-sm leading-relaxed">
-                            {study.solution}
-                          </p>
+                          <p className="text-white/50 text-sm leading-relaxed">{study.solution}</p>
                         </div>
                       </div>
                     </div>
 
-                    {/* Right Column: Results */}
+                    {/* Results */}
                     <div className="lg:col-span-8">
-                      <Card className="h-full border bg-gray-50/50 shadow-sm">
-                        <CardContent className="p-8 md:p-12 h-full flex flex-col justify-center">
-                          <h3 className="font-display text-2xl font-bold mb-10 text-center">The Results</h3>
-                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
-                            {study.results.map((result, i) => (
-                              <div key={i} className="text-center">
-                                <div 
-                                  className="font-display text-4xl md:text-5xl font-bold mb-3"
-                                  style={{ color: study.color }}
-                                >
-                                  {result.value}
-                                </div>
-                                <div className="font-bold text-foreground text-sm uppercase tracking-wider mb-2">
-                                  {result.label}
-                                </div>
-                                <p className="text-sm text-muted-foreground">
-                                  {result.text}
-                                </p>
+                      <div className="h-full bg-white/5 border border-white/10 rounded-2xl p-8 md:p-12 flex flex-col justify-center">
+                        <div className="h-1 w-full rounded-full mb-10" style={{ backgroundColor: study.color }} />
+                        <h3 className="font-display text-2xl font-bold mb-10 text-center text-white">The Results</h3>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+                          {study.results.map((result, i) => (
+                            <div key={i} className="text-center">
+                              <div className="font-display text-4xl md:text-5xl font-bold mb-3" style={{ color: study.color }}>
+                                {result.value}
                               </div>
-                            ))}
-                          </div>
-                        </CardContent>
-                      </Card>
+                              <div className="font-bold text-white text-sm uppercase tracking-wider mb-2">{result.label}</div>
+                              <p className="text-sm text-white/40">{result.text}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </motion.div>
               </div>
             </section>
-            
+
             {index < caseStudies.length - 1 && (
-              <BrandBar className="h-1.5" />
+              <div className="w-full h-px bg-white/5" />
             )}
           </React.Fragment>
         ))}
       </div>
 
-      {/* CTA Section */}
-      <BrandBar className="h-1.5" />
-      <section className="py-24 bg-gray-50">
+      {/* CTA */}
+      <section className="py-24 bg-cta-mesh border-t border-white/10">
         <div className="container mx-auto px-4 md:px-6 text-center">
-          <h2 className="font-display text-3xl font-bold mb-6">Want results like these for your business?</h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-10">
+          <h2 className="font-display text-3xl font-bold mb-6 text-white">Want results like these for your business?</h2>
+          <p className="text-lg text-white/50 max-w-2xl mx-auto mb-10">
             Let's find out if we're a good fit. Book a free strategy session to discuss your current campaigns and growth goals.
           </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Link href="/free-audit">
-              <Button size="lg" className="w-full sm:w-auto h-14 px-8 text-base font-medium shadow-md">
-                Book a Free Strategy Call
-                <ArrowRight className="ml-2 w-5 h-5" />
-              </Button>
-            </Link>
-          </div>
+          <Link href="/free-audit">
+            <Button size="lg" className="h-14 px-8 text-base font-semibold bg-[var(--google-blue)] hover:bg-[var(--google-blue)]/90 text-white shadow-lg shadow-blue-500/20">
+              Book a Free Strategy Call
+              <ArrowRight className="ml-2 w-5 h-5" />
+            </Button>
+          </Link>
         </div>
       </section>
     </div>
