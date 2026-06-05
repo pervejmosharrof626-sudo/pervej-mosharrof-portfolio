@@ -80,12 +80,12 @@ export default function Home() {
 
             {/* Right portrait */}
             <motion.div
-              className="relative mx-auto lg:ml-auto w-full max-w-md lg:max-w-none"
+              className="relative mx-auto lg:ml-auto w-full max-w-[240px] lg:max-w-[280px] xl:max-w-[320px]"
               initial="hidden" animate="show" variants={scaleIn}
               style={{ transitionDelay: "0.15s" }}
             >
               <div className="absolute -inset-6 portrait-aura rounded-[2rem] -z-10 pointer-events-none" aria-hidden="true" />
-              <div className="relative aspect-[4/5] md:aspect-square lg:aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl ring-1 ring-white/10">
+              <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl ring-1 ring-white/10">
                 <div className="absolute bottom-0 left-0 w-full h-1.5 flex z-20">
                   <div className="flex-1 bg-[var(--google-blue)]" />
                   <div className="flex-1 bg-[var(--google-red)]" />
