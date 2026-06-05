@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { Award, Wrench, CheckCircle2, ArrowRight } from "lucide-react";
+import { Award, Wrench, CheckCircle2, ArrowRight, FileText, Download } from "lucide-react";
 import portrait from "@/assets/pervej-portrait.png";
 import { Button } from "@/components/ui/button";
 
@@ -149,6 +149,56 @@ export default function About() {
                       Every decision is backed by hard data. We implement exhaustive tracking before spending a single dollar, ensuring we can attribute every lead back to specific keywords and ad copy.
                     </p>
                   </div>
+                </div>
+              </div>
+
+              {/* Work Samples */}
+              <div className="pt-8 border-t border-white/10 space-y-6">
+                <div>
+                  <h3 className="font-display text-2xl font-bold text-white mb-1">Real Client Deliverables</h3>
+                  <p className="text-sm text-white/40">Download actual work samples from live client campaigns — no watermarks, no fluff.</p>
+                </div>
+                <div className="grid gap-4">
+                  {[
+                    {
+                      title: "Google Ads Search Campaign Setup",
+                      desc: "Full campaign structure, ad groups, bidding strategy, and settings configured for a live client account.",
+                      file: "/sample-campaign-setup.pdf",
+                      color: "var(--google-blue)",
+                    },
+                    {
+                      title: "Keyword Research & Ad Copy",
+                      desc: "Complete keyword list with match types plus all headlines and descriptions written for a car detailing business.",
+                      file: "/sample-keyword-ad-copy.pdf",
+                      color: "var(--google-red)",
+                    },
+                    {
+                      title: "Conversion Tracking Setup Guide",
+                      desc: "Step-by-step GTM and GA4 conversion tracking configuration delivered to a real client.",
+                      file: "/sample-conversion-tracking.pdf",
+                      color: "var(--google-green)",
+                    },
+                  ].map((sample, i) => (
+                    <a
+                      key={i}
+                      href={sample.file}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-start gap-4 p-5 bg-white/5 border border-white/10 rounded-xl hover:bg-white/[0.09] hover:border-white/25 transition-colors group"
+                    >
+                      <div className="w-11 h-11 rounded-lg flex items-center justify-center shrink-0 mt-0.5" style={{ backgroundColor: `${sample.color}20` }}>
+                        <FileText className="w-5 h-5" style={{ color: sample.color }} />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <h4 className="font-semibold text-white text-sm mb-1">{sample.title}</h4>
+                        <p className="text-xs text-white/40 leading-relaxed">{sample.desc}</p>
+                      </div>
+                      <div className="shrink-0 flex items-center gap-1 text-xs font-medium text-white/40 group-hover:text-white/70 transition-colors mt-1">
+                        <Download className="w-4 h-4" />
+                        <span>PDF</span>
+                      </div>
+                    </a>
+                  ))}
                 </div>
               </div>
 
