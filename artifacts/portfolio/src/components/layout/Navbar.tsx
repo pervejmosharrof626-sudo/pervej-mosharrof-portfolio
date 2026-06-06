@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "wouter";
-import { Menu, X } from "lucide-react";
+import { Menu, X, MessageCircle } from "lucide-react";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = React.useState(false);
@@ -14,6 +14,16 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#0b1020]" style={{ transform: "translateZ(0)" }}>
+      {/* Top announcement bar */}
+      <a
+        href="https://wa.me/message/VQAMD2MMFLTHI1"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex items-center justify-center gap-2 w-full bg-[var(--google-green)] hover:bg-[#2d9649] transition-colors py-1.5 px-4 text-white text-xs font-medium"
+      >
+        <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+        <span>WhatsApp: <strong>+880 1884-654401</strong> — Click to chat now</span>
+      </a>
       <div className="container mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 group">
           <div className="flex flex-col">
