@@ -64,7 +64,7 @@ export function Navbar() {
 
       {/* Mobile Nav Drawer */}
       {isOpen && (
-        <div className="md:hidden absolute top-16 left-0 w-full bg-[#0b1020] border-b border-white/10 shadow-lg p-4 flex flex-col gap-4">
+        <div className="md:hidden absolute top-full left-0 w-full bg-[#0b1020] border-b border-white/10 shadow-lg p-4 flex flex-col gap-4">
           {navLinks.map((link) => (
             <Link
               key={link.name}
