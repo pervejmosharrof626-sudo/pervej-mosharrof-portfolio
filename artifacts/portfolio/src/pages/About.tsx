@@ -142,16 +142,67 @@ export default function About() {
 
               {/* Story */}
               <motion.div className="space-y-5" {...fadeUp(0.1)}>
-                <h2 className="font-display text-3xl font-bold text-white">Hi, I'm Pervej.</h2>
+                <h2 className="font-display text-3xl font-bold text-white">Hi, I'm Pervej Mosharrof.</h2>
                 <p className="text-white/60 leading-relaxed">
-                  Early in my career, I noticed a frustrating pattern. Local service businesses — companies that did phenomenal work for their clients — were struggling to grow because they were being burned by generic marketing agencies.
+                  I help local service businesses generate more qualified leads through strategic Google Ads campaigns and accurate conversion tracking.
                 </p>
                 <p className="text-white/60 leading-relaxed">
-                  These agencies would set up broad, untargeted campaigns, take their retainer, and watch as budgets drained on irrelevant clicks. The businesses were getting traffic, but no phone calls.
+                  Many businesses assume they have a lead generation problem. In reality, they often have a <strong className="text-white">marketing problem</strong>.
                 </p>
                 <p className="text-white/60 leading-relaxed">
-                  I realized the service industry didn't need more traffic. They needed <strong className="text-white">intent-driven leads</strong> — campaigns built with precision, backed by flawless conversion tracking. That's why I specialize exclusively in Google Ads for service-based businesses.
+                  They invest in Google Ads, attract traffic, and spend money consistently — but struggle to turn that traffic into actual customers. Poor targeting, irrelevant clicks, weak tracking, and inefficient campaign structures drain budgets without producing meaningful business growth.
                 </p>
+                <p className="text-white/60 leading-relaxed font-medium text-white/80">
+                  That's where I come in.
+                </p>
+
+                <div className="pt-2 space-y-3">
+                  <h3 className="font-display text-lg font-bold text-white">My Focus</h3>
+                  <p className="text-white/60 leading-relaxed">
+                    I specialize in helping local service businesses turn Google Ads into a predictable and measurable lead generation channel. My goal isn't simply to drive more clicks — it's to generate qualified leads from people who are actively searching for the services you offer.
+                  </p>
+                  <ul className="space-y-2 pt-1">
+                    {["Strategic keyword targeting", "Accurate conversion tracking", "Data-driven optimization", "Lead-focused campaign structures", "Continuous performance improvement"].map((item, i) => (
+                      <li key={i} className="flex items-center gap-2.5">
+                        <CheckCircle2 className="w-4 h-4 shrink-0 text-[var(--google-green)]" />
+                        <span className="text-sm text-white/70">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="pt-2 space-y-3">
+                  <h3 className="font-display text-lg font-bold text-white">Why Conversion Tracking Matters</h3>
+                  <p className="text-white/60 leading-relaxed">
+                    Running ads without proper tracking is like driving with your eyes closed. Without reliable data, it's impossible to know which keywords generate leads, which campaigns drive calls, or where your budget is actually producing results.
+                  </p>
+                  <p className="text-white/60 leading-relaxed">
+                    That's why I place a strong emphasis on accurate tracking and measurement before making any optimization decisions. <strong className="text-white">Better data leads to better decisions. Better decisions lead to better results.</strong>
+                  </p>
+                </div>
+
+                <div className="pt-2 space-y-3">
+                  <h3 className="font-display text-lg font-bold text-white">My Approach</h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
+                    {[
+                      { title: "Transparency", desc: "You'll always know where your budget is being spent and what results it generates.", color: "var(--google-blue)" },
+                      { title: "Strategy", desc: "Every decision is guided by data, not assumptions.", color: "var(--google-yellow)" },
+                      { title: "Results", desc: "Generate more qualified leads and help your business grow.", color: "var(--google-green)" },
+                    ].map((p, i) => (
+                      <div key={i} className="p-4 bg-white/[0.04] border border-white/10 rounded-xl">
+                        <div className="w-2 h-2 rounded-full mb-2" style={{ backgroundColor: p.color }} />
+                        <h4 className="font-bold text-white text-sm mb-1">{p.title}</h4>
+                        <p className="text-xs text-white/50 leading-relaxed">{p.desc}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="pt-2">
+                  <p className="text-white/60 leading-relaxed italic">
+                    Clicks don't grow businesses. <strong className="text-white not-italic">Qualified leads do.</strong>
+                  </p>
+                </div>
               </motion.div>
 
               {/* Why Work With Me */}

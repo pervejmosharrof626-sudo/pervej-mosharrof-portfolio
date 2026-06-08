@@ -48,22 +48,6 @@ export default function Home() {
                 <img src={portrait} alt="Pervej Mosharrof" className="w-full h-full object-cover object-center" />
               </div>
 
-              {/* Floating stat */}
-              <motion.div
-                className="absolute bottom-4 left-3 sm:bottom-6 sm:left-6 bg-white/10 backdrop-blur-sm p-3 sm:p-4 rounded-xl border border-white/20 z-30"
-                initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.4 }}
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[var(--google-blue)]/20 flex items-center justify-center">
-                    <TrendingUp className="w-5 h-5 sm:w-6 sm:h-6 text-[var(--google-blue)]" />
-                  </div>
-                  <div>
-                    <div className="text-xl sm:text-2xl font-display font-bold text-white">3.4x</div>
-                    <div className="text-[10px] sm:text-xs font-medium text-white/60 uppercase tracking-wider">Average ROAS</div>
-                  </div>
-                </div>
-              </motion.div>
             </motion.div>
 
             {/* Left text */}
