@@ -7,6 +7,7 @@ export function Navbar() {
 
   const navLinks = [
     { name: "Services", href: "/services" },
+    { name: "Pricing", href: "/pricing" },
     { name: "About", href: "/about" },
     { name: "Case Studies", href: "/case-studies" },
     { name: "Contact", href: "/contact" },
