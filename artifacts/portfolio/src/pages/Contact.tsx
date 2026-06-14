@@ -1,10 +1,10 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { useLocation } from "wouter";
-import { Mail, MessageCircle, Calendar, Linkedin, CheckCircle2, ArrowRight } from "lucide-react";
+import { useLocation, useSearch } from "wouter";
+import { Mail, MessageCircle, Calendar, Linkedin, CheckCircle2, ArrowRight, ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -24,11 +24,23 @@ export default function Contact() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const submitContact = useSubmitContact();
   const [, setLocation] = useLocation();
+  const search = useSearch();
 
-  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<FormValues>({
+  const selectedService = React.useMemo(() => {
+    const params = new URLSearchParams(search);
+    return params.get("service") ?? null;
+  }, [search]);
+
+  const { register, handleSubmit, setValue, formState: { errors, isSubmitting } } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: { name: "", email: "", message: "" },
   });
+
+  useEffect(() => {
+    if (selectedService) {
+      setValue("message", `I'd like to order: ${selectedService}\n\nPlease let me know the next steps.`);
+    }
+  }, [selectedService, setValue]);
 
   const onSubmit = async (data: FormValues) => {
     setSubmitError(null);
@@ -154,8 +166,23 @@ export default function Contact() {
                   ) : (
                     <>
                       <div className="mb-8">
-                        <h2 className="font-display text-2xl font-bold mb-2 text-white">Send a Message</h2>
-                        <p className="text-white/50">Fill out the form below and I'll get back to you as soon as possible.</p>
+                        {selectedService && (
+                          <div className="flex items-center gap-3 mb-5 px-4 py-3 rounded-xl bg-[var(--google-blue)]/10 border border-[var(--google-blue)]/30">
+                            <ShoppingCart className="w-4 h-4 text-[var(--google-blue)] shrink-0" />
+                            <div>
+                              <p className="text-xs text-[var(--google-blue)]/70 font-medium uppercase tracking-wider">Selected Service</p>
+                              <p className="text-sm font-bold text-white">{selectedService}</p>
+                            </div>
+                          </div>
+                        )}
+                        <h2 className="font-display text-2xl font-bold mb-2 text-white">
+                          {selectedService ? "Complete Your Order" : "Send a Message"}
+                        </h2>
+                        <p className="text-white/50">
+                          {selectedService
+                            ? "Fill in your details below and I'll confirm your order within 24 hours."
+                            : "Fill out the form below and I'll get back to you as soon as possible."}
+                        </p>
                       </div>
 
                       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">

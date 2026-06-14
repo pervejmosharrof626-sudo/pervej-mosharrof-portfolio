@@ -197,7 +197,7 @@ export default function Pricing() {
                     </ul>
 
                     {/* CTA */}
-                    <Link href="/contact">
+                    <Link href={`/contact?service=${encodeURIComponent(plan.title)}`}>
                       <Button
                         size="lg"
                         className={`w-full h-12 text-sm font-bold mt-2 ${
