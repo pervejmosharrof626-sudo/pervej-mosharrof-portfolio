@@ -85,15 +85,9 @@ export default function Home() {
                 </Link>
               </div>
 
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 md:gap-4 text-xs md:text-sm font-medium text-white/50">
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[var(--google-green)]" />
-                  <span>No long-term contracts</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[var(--google-green)]" />
-                  <span>Transparent reporting</span>
-                </div>
+              <div className="flex items-center gap-1.5 text-xs md:text-sm font-medium text-white/50">
+                <CheckCircle2 className="w-4 h-4 text-[var(--google-green)]" />
+                <span>Transparent reporting</span>
               </div>
             </motion.div>
 
