@@ -23,7 +23,7 @@ const scaleIn = {
 
 export default function Home() {
   return (
-    <div className="flex flex-col w-full bg-[#0b1020]">
+    <div className="flex flex-col w-full bg-[#0f172a]">
 
       {/* ── Hero ── */}
       <section className="relative overflow-hidden bg-cta-mesh pt-10 pb-16 md:pt-24 md:pb-28">
@@ -85,7 +85,7 @@ export default function Home() {
                 </Link>
               </div>
 
-              <div className="flex items-center gap-1.5 text-xs md:text-sm font-medium text-white/50">
+              <div className="flex items-center gap-1.5 text-xs md:text-sm font-medium text-white/65">
                 <CheckCircle2 className="w-4 h-4 text-[var(--google-green)]" />
                 <span>Transparent reporting</span>
               </div>
@@ -96,7 +96,7 @@ export default function Home() {
       </section>
 
       {/* ── Why Campaigns Fail ── */}
-      <section className="py-16 md:py-24 bg-[#0f1628] border-y border-white/5">
+      <section className="py-16 md:py-24 bg-[#111827] border-y border-white/10">
         <div className="container mx-auto px-4 md:px-6">
           <motion.div
             className="text-center max-w-3xl mx-auto mb-10 md:mb-16"
@@ -105,7 +105,7 @@ export default function Home() {
             <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white mb-3 md:mb-4">
               Why Most Google Ads Campaigns Fail
             </h2>
-            <p className="text-base md:text-lg text-white/50">
+            <p className="text-base md:text-lg text-white/65">
               Many service businesses burn through thousands of dollars before realizing their campaigns are fundamentally flawed.
             </p>
           </motion.div>
@@ -124,7 +124,7 @@ export default function Home() {
                   <problem.icon className="w-5 h-5 text-[var(--google-red)]" />
                 </div>
                 <h3 className="font-display text-lg font-semibold mb-2 text-white">{problem.title}</h3>
-                <p className="text-white/50 text-sm leading-relaxed">{problem.desc}</p>
+                <p className="text-white/65 text-sm leading-relaxed">{problem.desc}</p>
               </div>
             ))}
           </div>
@@ -132,7 +132,7 @@ export default function Home() {
       </section>
 
       {/* ── Framework ── */}
-      <section className="py-16 md:py-24 bg-[#0b1020]">
+      <section className="py-16 md:py-24 bg-[#0f172a]">
         <div className="container mx-auto px-4 md:px-6">
           <motion.div
             className="text-center max-w-3xl mx-auto mb-12 md:mb-20"
@@ -141,7 +141,7 @@ export default function Home() {
             <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white mb-3 md:mb-4">
               A Proven Framework for Growth
             </h2>
-            <p className="text-base md:text-lg text-white/50">
+            <p className="text-base md:text-lg text-white/65">
               My 4-step methodology turns unpredictable ad spend into a reliable customer acquisition machine.
             </p>
           </motion.div>
@@ -158,7 +158,7 @@ export default function Home() {
                   {step.step}
                 </div>
                 <h3 className="font-display text-xl font-semibold mb-3 text-white">{step.title}</h3>
-                <p className="text-white/50 text-sm leading-relaxed">{step.desc}</p>
+                <p className="text-white/65 text-sm leading-relaxed">{step.desc}</p>
                 {i < 3 && <div className="hidden lg:block absolute top-8 left-20 right-0 h-[2px] bg-white/10 -z-10" />}
               </div>
             ))}
@@ -167,7 +167,7 @@ export default function Home() {
       </section>
 
       {/* ── Numbers ── */}
-      <section className="py-16 md:py-24 bg-[#0f1628] border-y border-white/5">
+      <section className="py-16 md:py-24 bg-[#111827] border-y border-white/10">
         <div className="container mx-auto px-4 md:px-6">
           <motion.div
             className="text-center max-w-3xl mx-auto mb-10 md:mb-16"
@@ -176,7 +176,7 @@ export default function Home() {
             <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white mb-3 md:mb-4">
               Numbers That Speak for Themselves
             </h2>
-            <p className="text-white/50 text-base md:text-lg">
+            <p className="text-white/65 text-base md:text-lg">
               Delivering measurable impact for service businesses across multiple industries.
             </p>
           </motion.div>
@@ -191,7 +191,7 @@ export default function Home() {
               <div key={i} className="bg-white/5 border border-white/10 rounded-xl p-8 text-center hover:bg-white/[0.08] hover:border-white/20 transition-colors">
                 <div className="w-3 h-3 rounded-full mx-auto mb-4" style={{ backgroundColor: item.color }} />
                 <div className="font-display text-4xl md:text-5xl font-bold text-white mb-2">{item.stat}</div>
-                <div className="text-sm font-medium text-white/50 uppercase tracking-wider">{item.label}</div>
+                <div className="text-sm font-medium text-white/65 uppercase tracking-wider">{item.label}</div>
               </div>
             ))}
           </div>
@@ -199,7 +199,7 @@ export default function Home() {
       </section>
 
       {/* ── Portfolio / Real Results ── */}
-      <section className="py-16 md:py-24 bg-[#0b1020]">
+      <section className="py-16 md:py-24 bg-[#0f172a]">
         <div className="container mx-auto px-4 md:px-6">
           <motion.div
             className="text-center max-w-3xl mx-auto mb-10 md:mb-16"
@@ -212,7 +212,7 @@ export default function Home() {
             <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white mb-3 md:mb-4">
               Real Results From Real Campaigns
             </h2>
-            <p className="text-base md:text-lg text-white/50">
+            <p className="text-base md:text-lg text-white/65">
               Direct screenshots from Google Ads accounts I've personally managed — clicks, conversions, and spend that speak for themselves.
             </p>
           </motion.div>
@@ -254,7 +254,7 @@ export default function Home() {
       </section>
 
       {/* ── Final CTA ── */}
-      <section className="py-16 md:py-24 bg-[#0f1628] border-t border-white/5">
+      <section className="py-16 md:py-24 bg-[#111827] border-t border-white/10">
         <div className="container mx-auto px-4 md:px-6">
           <motion.div
             className="bg-cta-mesh text-white rounded-2xl md:rounded-3xl p-8 md:p-16 text-center max-w-4xl mx-auto relative overflow-hidden border border-white/10"

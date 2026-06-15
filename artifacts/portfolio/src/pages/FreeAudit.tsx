@@ -64,7 +64,7 @@ export default function FreeAudit() {
     `bg-white/10 border-white/20 text-white placeholder:text-white/30 focus-visible:ring-[var(--google-blue)] focus-visible:border-[var(--google-blue)] ${hasError ? "border-red-500" : ""}`;
 
   return (
-    <div className="flex flex-col w-full bg-[#0b1020] min-h-[calc(100vh-64px)]">
+    <div className="flex flex-col w-full bg-[#0f172a] min-h-[calc(100vh-64px)]">
       <div className="container mx-auto px-4 md:px-6 py-12 md:py-20">
         <div className="max-w-5xl mx-auto">
           {isSubmitted ? (
@@ -171,7 +171,7 @@ export default function FreeAudit() {
                           <SelectTrigger className={`bg-white/10 border-white/20 text-white focus:ring-[var(--google-blue)] ${errors.spend ? "border-red-500" : ""}`}>
                             <SelectValue placeholder="Select current ad spend" className="text-white/30" />
                           </SelectTrigger>
-                          <SelectContent className="bg-[#0f1628] border-white/20 text-white">
+                          <SelectContent className="bg-[#111827] border-white/20 text-white">
                             <SelectItem value="Not currently running ads" className="focus:bg-white/10 focus:text-white">Not currently running ads</SelectItem>
                             <SelectItem value="Under $1,000" className="focus:bg-white/10 focus:text-white">$1,000 - $3,000</SelectItem>
                             <SelectItem value="$1,000 - $5,000" className="focus:bg-white/10 focus:text-white">$3,000 - $10,000</SelectItem>

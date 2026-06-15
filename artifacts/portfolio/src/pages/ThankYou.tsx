@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 
 export default function ThankYou() {
   return (
-    <div className="flex flex-col w-full min-h-[calc(100vh-64px)] bg-[#0b1020]">
+    <div className="flex flex-col w-full min-h-[calc(100vh-64px)] bg-[#0f172a]">
       <section className="flex-1 flex items-center justify-center py-24 px-4 bg-cta-mesh relative overflow-hidden">
         <div
           className="absolute inset-0 pointer-events-none"

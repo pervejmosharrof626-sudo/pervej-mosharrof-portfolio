@@ -65,7 +65,7 @@ export default function Contact() {
   ];
 
   return (
-    <div className="flex flex-col w-full bg-[#0b1020]">
+    <div className="flex flex-col w-full bg-[#0f172a]">
 
       {/* Hero */}
       <section className="bg-cta-mesh py-20 border-b border-white/10">
@@ -87,7 +87,7 @@ export default function Contact() {
         </div>
       </section>
 
-      <section className="py-24 bg-[#0b1020]">
+      <section className="py-24 bg-[#0f172a]">
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 max-w-6xl mx-auto">
 
@@ -113,7 +113,7 @@ export default function Contact() {
                       </div>
                       <div>
                         <h3 className="font-semibold text-white">{method.title}</h3>
-                        <p className="text-sm text-white/40 mb-1">{method.description}</p>
+                        <p className="text-sm text-white/55 mb-1">{method.description}</p>
                         <span className="text-sm font-medium flex items-center gap-1 group-hover:underline" style={{ color: method.color }}>
                           {method.label}
                           <ArrowRight className="w-3 h-3 opacity-0 -ml-2 group-hover:opacity-100 group-hover:ml-0 transition-all" />
@@ -126,7 +126,7 @@ export default function Contact() {
 
               <div className="bg-white/5 p-8 rounded-2xl border border-white/10">
                 <h3 className="font-display text-xl font-bold mb-3 text-white">Ready for a Deep Dive?</h3>
-                <p className="text-sm text-white/50 mb-6 leading-relaxed">
+                <p className="text-sm text-white/65 mb-6 leading-relaxed">
                   If you're currently running ads and want to know why they aren't performing, the best next step is a comprehensive account audit.
                 </p>
                 <a
@@ -158,7 +158,7 @@ export default function Contact() {
                         <CheckCircle2 className="w-8 h-8 text-[var(--google-green)]" />
                       </div>
                       <h3 className="font-display text-2xl font-bold mb-3 text-white">Message Sent!</h3>
-                      <p className="text-white/50 mb-8">Thanks for reaching out. I'll get back to you within 24 hours.</p>
+                      <p className="text-white/65 mb-8">Thanks for reaching out. I'll get back to you within 24 hours.</p>
                       <Button onClick={() => setIsSubmitted(false)} variant="outline" className="border-white/20 text-white/80 hover:bg-white/10 bg-transparent">
                         Send Another Message
                       </Button>
@@ -178,7 +178,7 @@ export default function Contact() {
                         <h2 className="font-display text-2xl font-bold mb-2 text-white">
                           {selectedService ? "Complete Your Order" : "Send a Message"}
                         </h2>
-                        <p className="text-white/50">
+                        <p className="text-white/65">
                           {selectedService
                             ? "Fill in your details below and I'll confirm your order within 24 hours."
                             : "Fill out the form below and I'll get back to you as soon as possible."}

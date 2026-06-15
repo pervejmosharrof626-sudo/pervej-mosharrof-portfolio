@@ -14,7 +14,7 @@ export function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#0b1020]" style={{ transform: "translateZ(0)" }}>
+    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#0f172a]" style={{ transform: "translateZ(0)" }}>
       {/* Top announcement bar */}
       <a
         href="https://wa.me/message/VQAMD2MMFLTHI1"
@@ -65,7 +65,7 @@ export function Navbar() {
 
       {/* Mobile Nav Drawer */}
       {isOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full bg-[#0b1020] border-b border-white/10 shadow-lg p-4 flex flex-col gap-4">
+        <div className="md:hidden absolute top-full left-0 w-full bg-[#0f172a] border-b border-white/10 shadow-lg p-4 flex flex-col gap-4">
           {navLinks.map((link) => (
             <Link
               key={link.name}

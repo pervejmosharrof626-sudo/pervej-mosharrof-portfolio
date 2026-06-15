@@ -48,7 +48,7 @@ export default function CaseStudies() {
   ];
 
   return (
-    <div className="flex flex-col w-full bg-[#0b1020]">
+    <div className="flex flex-col w-full bg-[#0f172a]">
 
       {/* Hero */}
       <section className="bg-cta-mesh py-20 border-b border-white/10">
@@ -71,7 +71,7 @@ export default function CaseStudies() {
       </section>
 
       {/* Case Studies */}
-      <div className="bg-[#0b1020]">
+      <div className="bg-[#0f172a]">
         {caseStudies.map((study, index) => (
           <React.Fragment key={study.id}>
             <section className="py-24">
@@ -86,7 +86,7 @@ export default function CaseStudies() {
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
                     {/* Context */}
                     <div className="lg:col-span-4 space-y-6">
-                      <div className="inline-flex items-center rounded-full border border-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white/50 bg-white/5">
+                      <div className="inline-flex items-center rounded-full border border-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white/65 bg-white/5">
                         {study.industry}
                       </div>
                       <h2 className="font-display text-3xl font-bold text-white">{study.client}</h2>
@@ -97,14 +97,14 @@ export default function CaseStudies() {
                             <span className="w-2 h-2 rounded-full bg-[var(--google-red)] inline-block"></span>
                             The Problem
                           </h3>
-                          <p className="text-white/50 text-sm leading-relaxed">{study.problem}</p>
+                          <p className="text-white/65 text-sm leading-relaxed">{study.problem}</p>
                         </div>
                         <div>
                           <h3 className="flex items-center gap-2 font-bold text-white mb-3 text-lg">
                             <span className="w-2 h-2 rounded-full bg-[var(--google-blue)] inline-block"></span>
                             The Solution
                           </h3>
-                          <p className="text-white/50 text-sm leading-relaxed">{study.solution}</p>
+                          <p className="text-white/65 text-sm leading-relaxed">{study.solution}</p>
                         </div>
                       </div>
                     </div>
@@ -121,7 +121,7 @@ export default function CaseStudies() {
                                 {result.value}
                               </div>
                               <div className="font-bold text-white text-sm uppercase tracking-wider mb-2">{result.label}</div>
-                              <p className="text-sm text-white/40">{result.text}</p>
+                              <p className="text-sm text-white/55">{result.text}</p>
                             </div>
                           ))}
                         </div>
@@ -143,7 +143,7 @@ export default function CaseStudies() {
       <section className="py-24 bg-cta-mesh border-t border-white/10">
         <div className="container mx-auto px-4 md:px-6 text-center">
           <h2 className="font-display text-3xl font-bold mb-6 text-white">Want results like these for your business?</h2>
-          <p className="text-lg text-white/50 max-w-2xl mx-auto mb-10">
+          <p className="text-lg text-white/65 max-w-2xl mx-auto mb-10">
             Let's find out if we're a good fit. Book a free strategy session to discuss your current campaigns and growth goals.
           </p>
           <Link href="/free-audit">

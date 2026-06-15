@@ -3,7 +3,7 @@ import { Link } from "wouter";
 
 export function Footer() {
   return (
-    <footer className="bg-[#080d1a] border-t border-white/10">
+    <footer className="bg-[#0a0f1e] border-t border-white/10">
       <div className="w-full h-1 flex">
         <div className="flex-1 bg-[var(--google-blue)]" />
         <div className="flex-1 bg-[var(--google-red)]" />
@@ -15,9 +15,9 @@ export function Footer() {
           <div className="md:col-span-2 space-y-4">
             <div>
               <h3 className="font-display font-semibold text-lg text-white">Pervej Mosharrof</h3>
-              <p className="text-sm text-white/40 mt-1">Google Ads Specialist</p>
+              <p className="text-sm text-white/55 mt-1">Google Ads Specialist</p>
             </div>
-            <p className="text-sm text-white/40 max-w-sm leading-relaxed">
+            <p className="text-sm text-white/55 max-w-sm leading-relaxed">
               Helping local service businesses generate consistent, high-quality leads with data-driven Google Ads campaigns.
             </p>
           </div>
@@ -25,23 +25,23 @@ export function Footer() {
           <div className="space-y-4">
             <h4 className="font-medium text-sm uppercase tracking-wider text-white/60">Links</h4>
             <ul className="space-y-2.5">
-              <li><Link href="/" className="text-sm text-white/40 hover:text-white transition-colors">Home</Link></li>
-              <li><Link href="/services" className="text-sm text-white/40 hover:text-white transition-colors">Services</Link></li>
-              <li><Link href="/pricing" className="text-sm text-white/40 hover:text-white transition-colors">Pricing</Link></li>
-              <li><Link href="/case-studies" className="text-sm text-white/40 hover:text-white transition-colors">Case Studies</Link></li>
-              <li><Link href="/about" className="text-sm text-white/40 hover:text-white transition-colors">About</Link></li>
+              <li><Link href="/" className="text-sm text-white/55 hover:text-white transition-colors">Home</Link></li>
+              <li><Link href="/services" className="text-sm text-white/55 hover:text-white transition-colors">Services</Link></li>
+              <li><Link href="/pricing" className="text-sm text-white/55 hover:text-white transition-colors">Pricing</Link></li>
+              <li><Link href="/case-studies" className="text-sm text-white/55 hover:text-white transition-colors">Case Studies</Link></li>
+              <li><Link href="/about" className="text-sm text-white/55 hover:text-white transition-colors">About</Link></li>
             </ul>
           </div>
 
           <div className="space-y-4">
             <h4 className="font-medium text-sm uppercase tracking-wider text-white/60">Contact</h4>
             <ul className="space-y-2.5">
-              <li><Link href="/contact" className="text-sm text-white/40 hover:text-white transition-colors">Contact Form</Link></li>
+              <li><Link href="/contact" className="text-sm text-white/55 hover:text-white transition-colors">Contact Form</Link></li>
               <li><Link href="/free-audit" className="text-sm text-[var(--google-blue)] font-medium hover:underline">Free Audit</Link></li>
-              <li><a href="https://www.linkedin.com/in/pervejmosharrof" target="_blank" rel="noreferrer" className="text-sm text-white/40 hover:text-white transition-colors">LinkedIn</a></li>
-              <li><a href="https://wa.me/message/VQAMD2MMFLTHI1" target="_blank" rel="noreferrer" className="text-sm text-white/40 hover:text-white transition-colors">WhatsApp</a></li>
-              <li><a href="https://calendly.com/pervejmosharrof626/new-meeting" target="_blank" rel="noreferrer" className="text-sm text-white/40 hover:text-white transition-colors">Calendly</a></li>
-              <li><a href="mailto:pervejmosharrof626@gmail.com" className="text-sm text-white/40 hover:text-white transition-colors">Email</a></li>
+              <li><a href="https://www.linkedin.com/in/pervejmosharrof" target="_blank" rel="noreferrer" className="text-sm text-white/55 hover:text-white transition-colors">LinkedIn</a></li>
+              <li><a href="https://wa.me/message/VQAMD2MMFLTHI1" target="_blank" rel="noreferrer" className="text-sm text-white/55 hover:text-white transition-colors">WhatsApp</a></li>
+              <li><a href="https://calendly.com/pervejmosharrof626/new-meeting" target="_blank" rel="noreferrer" className="text-sm text-white/55 hover:text-white transition-colors">Calendly</a></li>
+              <li><a href="mailto:pervejmosharrof626@gmail.com" className="text-sm text-white/55 hover:text-white transition-colors">Email</a></li>
             </ul>
           </div>
         </div>

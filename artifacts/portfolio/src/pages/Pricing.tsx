@@ -94,7 +94,7 @@ const trustBadges = [
 
 export default function Pricing() {
   return (
-    <div className="flex flex-col w-full bg-[#0b1020]">
+    <div className="flex flex-col w-full bg-[#0f172a]">
 
       {/* Hero */}
       <section className="bg-cta-mesh py-16 md:py-24 border-b border-white/10">
@@ -127,7 +127,7 @@ export default function Pricing() {
       </section>
 
       {/* Pricing Cards */}
-      <section className="py-16 md:py-24 bg-[#0b1020]">
+      <section className="py-16 md:py-24 bg-[#0f172a]">
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto items-start">
             {plans.map((plan, i) => {
@@ -137,7 +137,7 @@ export default function Pricing() {
                   key={plan.id}
                   className={`relative flex flex-col rounded-2xl border overflow-hidden transition-all duration-300 ${
                     plan.highlight
-                      ? "border-[var(--google-blue)]/60 bg-[#0d1830] shadow-2xl shadow-blue-900/30 ring-1 ring-[var(--google-blue)]/20"
+                      ? "border-[var(--google-blue)]/60 bg-[#1a2540] shadow-2xl shadow-blue-900/30 ring-1 ring-[var(--google-blue)]/20"
                       : "border-white/10 bg-white/[0.04] hover:border-white/20"
                   }`}
                   {...fadeUp(i * 0.1)}
@@ -165,22 +165,22 @@ export default function Pricing() {
                         <Icon className="w-6 h-6" style={{ color: plan.iconBg }} />
                       </div>
                       <h2 className="font-display text-xl font-bold text-white leading-snug">{plan.title}</h2>
-                      <p className="text-sm text-white/50 leading-relaxed">{plan.tagline}</p>
+                      <p className="text-sm text-white/65 leading-relaxed">{plan.tagline}</p>
                     </div>
 
                     {/* Price */}
                     <div className="flex items-end gap-2 py-4 border-y border-white/10">
                       <span className="font-display text-5xl font-bold text-white">{plan.price}</span>
-                      <span className="text-white/40 text-sm mb-1.5">one-time</span>
+                      <span className="text-white/55 text-sm mb-1.5">one-time</span>
                     </div>
 
                     {/* Delivery + Revision */}
                     <div className="flex flex-col gap-2">
-                      <div className="flex items-center gap-2 text-xs font-medium text-white/50">
+                      <div className="flex items-center gap-2 text-xs font-medium text-white/65">
                         <Clock className="w-3.5 h-3.5 text-[var(--google-yellow)]" />
                         <span>Delivered in <strong className="text-white/80">{plan.deliveryDays}</strong></span>
                       </div>
-                      <div className="flex items-center gap-2 text-xs font-medium text-white/50">
+                      <div className="flex items-center gap-2 text-xs font-medium text-white/65">
                         <RefreshCw className="w-3.5 h-3.5 text-[var(--google-blue)]" />
                         <span>{plan.revisions}</span>
                       </div>
@@ -224,12 +224,12 @@ export default function Pricing() {
       </section>
 
       {/* Value Section */}
-      <section className="py-16 md:py-20 bg-[#0d1424] border-t border-white/10">
+      <section className="py-16 md:py-20 bg-[#111827] border-t border-white/10">
         <div className="container mx-auto px-4 md:px-6">
           <div className="max-w-5xl mx-auto">
             <motion.div className="text-center mb-12 space-y-3" {...fadeUp(0)}>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">Why These Services Are Worth It</h2>
-              <p className="text-white/50 text-base max-w-2xl mx-auto">Every dollar you spend on a poorly structured campaign is a dollar wasted. A proper setup pays for itself in days.</p>
+              <p className="text-white/65 text-base max-w-2xl mx-auto">Every dollar you spend on a poorly structured campaign is a dollar wasted. A proper setup pays for itself in days.</p>
             </motion.div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
               {[
@@ -240,7 +240,7 @@ export default function Pricing() {
                 <motion.div key={i} className="p-6 bg-white/[0.04] border border-white/10 rounded-2xl" {...fadeUp(i * 0.08)}>
                   <div className="w-2 h-2 rounded-full mb-4" style={{ backgroundColor: v.color }} />
                   <h3 className="font-display text-base font-bold text-white mb-2">{v.title}</h3>
-                  <p className="text-sm text-white/50 leading-relaxed">{v.desc}</p>
+                  <p className="text-sm text-white/65 leading-relaxed">{v.desc}</p>
                 </motion.div>
               ))}
             </div>
@@ -249,7 +249,7 @@ export default function Pricing() {
       </section>
 
       {/* FAQ */}
-      <section className="py-16 md:py-20 bg-[#0b1020] border-t border-white/10">
+      <section className="py-16 md:py-20 bg-[#0f172a] border-t border-white/10">
         <div className="container mx-auto px-4 md:px-6">
           <div className="max-w-3xl mx-auto">
             <motion.h2 className="font-display text-2xl sm:text-3xl font-bold text-white mb-10 text-center" {...fadeUp(0)}>
@@ -265,7 +265,7 @@ export default function Pricing() {
               ].map((faq, i) => (
                 <motion.div key={i} className="p-5 bg-white/[0.04] border border-white/10 rounded-xl" {...fadeUp(i * 0.06)}>
                   <h3 className="font-semibold text-white mb-2 text-sm">{faq.q}</h3>
-                  <p className="text-sm text-white/50 leading-relaxed">{faq.a}</p>
+                  <p className="text-sm text-white/65 leading-relaxed">{faq.a}</p>
                 </motion.div>
               ))}
             </div>

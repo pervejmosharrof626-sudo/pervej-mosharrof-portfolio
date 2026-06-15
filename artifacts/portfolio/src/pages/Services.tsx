@@ -82,7 +82,7 @@ export default function Services() {
   ];
 
   return (
-    <div className="flex flex-col w-full bg-[#0b1020]">
+    <div className="flex flex-col w-full bg-[#0f172a]">
 
       {/* Hero */}
       <section className="bg-cta-mesh py-20 border-b border-white/10">
@@ -105,7 +105,7 @@ export default function Services() {
       </section>
 
       {/* Services List */}
-      <section className="py-24 bg-[#0b1020]">
+      <section className="py-24 bg-[#0f172a]">
         <div className="container mx-auto px-4 md:px-6">
           <div className="max-w-5xl mx-auto space-y-10">
             {services.map((service, index) => (
@@ -132,12 +132,12 @@ export default function Services() {
                         </div>
                         <div className="bg-white/5 rounded-lg p-4 border border-white/10">
                           <p className="text-sm font-medium text-white mb-1">The Outcome:</p>
-                          <p className="text-sm text-white/50">{service.outcome}</p>
+                          <p className="text-sm text-white/65">{service.outcome}</p>
                         </div>
                       </div>
 
                       <div className="lg:col-span-7">
-                        <h3 className="text-sm font-semibold uppercase tracking-wider text-white/40 mb-6">What's Included</h3>
+                        <h3 className="text-sm font-semibold uppercase tracking-wider text-white/55 mb-6">What's Included</h3>
                         <ul className="space-y-4">
                           {service.includes.map((item, i) => (
                             <li key={i} className="flex items-start gap-3">
@@ -165,10 +165,10 @@ export default function Services() {
       </section>
 
       {/* CTA */}
-      <section className="py-24 bg-[#0f1628] border-t border-white/5">
+      <section className="py-24 bg-[#111827] border-t border-white/10">
         <div className="container mx-auto px-4 md:px-6 text-center">
           <h2 className="font-display text-3xl font-bold mb-6 text-white">Not sure which service you need?</h2>
-          <p className="text-lg text-white/50 max-w-2xl mx-auto mb-10">
+          <p className="text-lg text-white/65 max-w-2xl mx-auto mb-10">
             Let's jump on a quick discovery call. I'll take a look at your current marketing efforts and recommend the highest-leverage next steps.
           </p>
           <Link href="/free-audit">

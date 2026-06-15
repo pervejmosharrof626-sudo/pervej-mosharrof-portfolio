@@ -80,7 +80,7 @@ export default function About() {
   ];
 
   return (
-    <div className="flex flex-col w-full bg-[#0b1020]">
+    <div className="flex flex-col w-full bg-[#0f172a]">
 
       {/* Hero */}
       <section className="bg-cta-mesh py-20 border-b border-white/10">
@@ -109,7 +109,7 @@ export default function About() {
       </section>
 
       {/* Portrait + Story */}
-      <section className="py-24 bg-[#0b1020]">
+      <section className="py-24 bg-[#0f172a]">
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start max-w-6xl mx-auto">
 
@@ -127,10 +127,10 @@ export default function About() {
 
               {/* Quick Facts */}
               <div className="bg-white/[0.04] border border-white/10 rounded-2xl p-6 space-y-3">
-                <h3 className="font-display text-sm font-bold uppercase tracking-widest text-white/40 mb-4">Quick Facts</h3>
+                <h3 className="font-display text-sm font-bold uppercase tracking-widest text-white/55 mb-4">Quick Facts</h3>
                 {quickFacts.map((f, i) => (
                   <div key={i} className="flex items-center justify-between gap-4">
-                    <span className="text-xs text-white/40">{f.label}</span>
+                    <span className="text-xs text-white/55">{f.label}</span>
                     <span className="text-xs font-semibold text-white text-right">{f.value}</span>
                   </div>
                 ))}
@@ -192,7 +192,7 @@ export default function About() {
                       <div key={i} className="p-4 bg-white/[0.04] border border-white/10 rounded-xl">
                         <div className="w-2 h-2 rounded-full mb-2" style={{ backgroundColor: p.color }} />
                         <h4 className="font-bold text-white text-sm mb-1">{p.title}</h4>
-                        <p className="text-xs text-white/50 leading-relaxed">{p.desc}</p>
+                        <p className="text-xs text-white/65 leading-relaxed">{p.desc}</p>
                       </div>
                     ))}
                   </div>
@@ -222,7 +222,7 @@ export default function About() {
               <motion.div className="pt-10 border-t border-white/10 space-y-6" {...fadeUp(0.1)}>
                 <div>
                   <h2 className="font-display text-2xl font-bold text-white mb-1">Problems I Help Solve</h2>
-                  <p className="text-sm text-white/40">Businesses don't buy skills — they buy solutions to these exact problems.</p>
+                  <p className="text-sm text-white/55">Businesses don't buy skills — they buy solutions to these exact problems.</p>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {problems.map(({ icon: Icon, text }, i) => (
@@ -258,7 +258,7 @@ export default function About() {
               <motion.div className="pt-10 border-t border-white/10 space-y-5" {...fadeUp(0.1)}>
                 <div>
                   <h2 className="font-display text-2xl font-bold text-white mb-1">Real Client Deliverables</h2>
-                  <p className="text-sm text-white/40">Download actual work samples from live client campaigns — no watermarks, no fluff.</p>
+                  <p className="text-sm text-white/55">Download actual work samples from live client campaigns — no watermarks, no fluff.</p>
                 </div>
                 <div className="grid gap-3">
                   {[
@@ -273,9 +273,9 @@ export default function About() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <h4 className="font-semibold text-white text-sm mb-1">{sample.title}</h4>
-                        <p className="text-xs text-white/40 leading-relaxed">{sample.desc}</p>
+                        <p className="text-xs text-white/55 leading-relaxed">{sample.desc}</p>
                       </div>
-                      <div className="shrink-0 flex items-center gap-1 text-xs font-medium text-white/40 group-hover:text-white/70 transition-colors mt-1">
+                      <div className="shrink-0 flex items-center gap-1 text-xs font-medium text-white/55 group-hover:text-white/70 transition-colors mt-1">
                         <Download className="w-4 h-4" />
                         <span>PDF</span>
                       </div>
@@ -290,13 +290,13 @@ export default function About() {
       </section>
 
       {/* My Process */}
-      <section className="py-24 bg-[#0d1424] border-t border-white/10">
+      <section className="py-24 bg-[#111827] border-t border-white/10">
         <div className="container mx-auto px-4 md:px-6">
           <div className="max-w-4xl mx-auto">
             <motion.div className="text-center mb-14 space-y-3" {...fadeUp(0)}>
               <p className="text-sm font-semibold uppercase tracking-widest text-[var(--google-blue)]">How I Work</p>
               <h2 className="font-display text-3xl md:text-4xl font-bold text-white">My Process</h2>
-              <p className="text-white/50 max-w-xl mx-auto text-base">A proven 5-step framework that takes your campaign from zero to measurable results.</p>
+              <p className="text-white/65 max-w-xl mx-auto text-base">A proven 5-step framework that takes your campaign from zero to measurable results.</p>
             </motion.div>
 
             <div className="relative">
@@ -312,7 +312,7 @@ export default function About() {
                         <span className="text-xs font-bold text-[var(--google-blue)] uppercase tracking-widest">{num}</span>
                         <h3 className="font-display text-lg font-bold text-white">{title}</h3>
                       </div>
-                      <p className="text-sm text-white/50 leading-relaxed">{desc}</p>
+                      <p className="text-sm text-white/65 leading-relaxed">{desc}</p>
                     </div>
                   </motion.div>
                 ))}
@@ -323,7 +323,7 @@ export default function About() {
       </section>
 
       {/* Case Study Preview */}
-      <section className="py-24 bg-[#0b1020] border-t border-white/10">
+      <section className="py-24 bg-[#0f172a] border-t border-white/10">
         <div className="container mx-auto px-4 md:px-6">
           <div className="max-w-5xl mx-auto">
             <motion.div className="text-center mb-12 space-y-3" {...fadeUp(0)}>
@@ -337,7 +337,7 @@ export default function About() {
                   <div>
                     <span className="inline-block px-2.5 py-1 rounded-full text-xs font-semibold mb-3" style={{ backgroundColor: `${cs.color}18`, color: cs.color }}>{cs.tag}</span>
                     <h3 className="font-display text-base font-bold text-white leading-snug mb-2">{cs.title}</h3>
-                    <p className="text-xs text-white/50 leading-relaxed">{cs.desc}</p>
+                    <p className="text-xs text-white/65 leading-relaxed">{cs.desc}</p>
                   </div>
                   <Link href="/case-studies" className="mt-auto flex items-center gap-1.5 text-xs font-semibold text-[var(--google-blue)] hover:text-white transition-colors">
                     View Case Study <ArrowRight className="w-3.5 h-3.5" />
