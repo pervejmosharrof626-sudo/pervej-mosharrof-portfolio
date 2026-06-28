@@ -2,8 +2,8 @@ import React from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, TrendingUp, Target, Search, BarChart3 } from "lucide-react";
-import portrait from "@/assets/pervej-portrait.png";
-import result01 from "@/assets/results/result-01.png";
+import portrait from "@/assets/pervej-portrait-opt.jpg";
+import result01 from "@/assets/results/result-01.jpg";
 import result02 from "@/assets/results/result-02.jpg";
 import result03 from "@/assets/results/result-03.jpg";
 import result04 from "@/assets/results/result-04.jpg";
@@ -230,7 +230,7 @@ export default function Home() {
                 {items.map((item, i) => (
                   <div key={i} className={`h-full overflow-hidden bg-white/5 border border-white/10 rounded-xl hover:bg-white/[0.08] hover:border-white/20 transition-colors card-lift ${i === 0 ? "md:col-span-2 lg:col-span-2" : ""}`}>
                     <div className="relative aspect-[16/9] bg-white/5 overflow-hidden border-b border-white/10">
-                      <img src={item.src} alt={item.title} className="w-full h-full object-cover object-top" loading="lazy" />
+                      <img src={item.src} alt={item.title} className="w-full h-full object-cover object-top" loading="lazy" decoding="async" />
                       <div className="absolute top-0 left-0 w-full h-1" style={{ backgroundColor: item.accent }} />
                     </div>
                     <div className="p-5">

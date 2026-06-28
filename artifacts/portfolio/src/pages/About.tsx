@@ -6,7 +6,7 @@ import {
   AlertCircle, Search, BarChart3, Rocket, TrendingUp, Settings2,
   CalendarCheck, MessageSquare
 } from "lucide-react";
-import portrait from "@/assets/pervej-portrait.png";
+import portrait from "@/assets/pervej-portrait-opt.jpg";
 import { Button } from "@/components/ui/button";
 
 const fadeUp = (delay = 0) => ({
