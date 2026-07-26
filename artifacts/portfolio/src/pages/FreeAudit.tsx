@@ -13,10 +13,22 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useSubmitAudit } from "@workspace/api-client-react";
 
+const SERVICES = [
+  "Free Google Ads Audit",
+  "Google Ads Campaign Setup",
+  "Ongoing Campaign Management",
+  "Keyword Research & Strategy",
+  "Conversion Tracking Setup",
+  "Landing Page Optimization",
+  "Performance Max Campaigns",
+  "Other / Not Sure Yet",
+] as const;
+
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   businessName: z.string().min(2, "Business name is required"),
   website: z.string().url("Please enter a valid URL (e.g., https://example.com)").optional().or(z.literal("")),
+  service: z.string().min(1, "Please select a service"),
   spend: z.string().min(1, "Please select your monthly ad spend"),
   phone: z.string().min(10, "Please enter a valid phone number"),
   email: z.string().email("Please enter a valid email address"),
@@ -33,7 +45,7 @@ export default function FreeAudit() {
 
   const { register, handleSubmit, setValue, formState: { errors, isSubmitting } } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
-    defaultValues: { name: "", businessName: "", website: "", spend: "", phone: "", email: "", challenge: "" },
+    defaultValues: { name: "", businessName: "", website: "", service: "", spend: "", phone: "", email: "", challenge: "" },
   });
 
   const onSubmit = async (data: FormValues) => {
@@ -42,6 +54,7 @@ export default function FreeAudit() {
       const payload = {
         name: data.name,
         businessName: data.businessName,
+        service: data.service,
         spend: data.spend,
         phone: data.phone,
         email: data.email,
@@ -150,6 +163,21 @@ export default function FreeAudit() {
                         <Label htmlFor="website" className="text-white/70">Website URL</Label>
                         <Input id="website" placeholder="https://example.com" {...register("website")} className={inputCls(!!errors.website)} />
                         {errors.website && <p className="text-xs text-red-400">{errors.website.message}</p>}
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label className="text-white/70">Service You're Interested In <span className="text-red-400">*</span></Label>
+                        <Select onValueChange={(val) => setValue("service", val, { shouldValidate: true })}>
+                          <SelectTrigger className={`bg-white/10 border-white/20 text-white focus:ring-[var(--google-blue)] ${errors.service ? "border-red-500" : ""}`}>
+                            <SelectValue placeholder="Select a service" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-[#111827] border-white/20 text-white">
+                            {SERVICES.map((s) => (
+                              <SelectItem key={s} value={s} className="focus:bg-white/10 focus:text-white">{s}</SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        {errors.service && <p className="text-xs text-red-400">{errors.service.message}</p>}
                       </div>
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

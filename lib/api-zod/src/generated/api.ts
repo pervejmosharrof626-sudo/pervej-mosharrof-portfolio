@@ -55,6 +55,8 @@ export const submitAuditBodyBusinessNameMax = 200;
 
 export const submitAuditBodyWebsiteMax = 300;
 
+export const submitAuditBodyServiceMax = 200;
+
 export const submitAuditBodySpendMax = 100;
 
 export const submitAuditBodyPhoneMin = 6;
@@ -72,6 +74,7 @@ export const SubmitAuditBody = zod.object({
     .min(submitAuditBodyBusinessNameMin)
     .max(submitAuditBodyBusinessNameMax),
   website: zod.string().max(submitAuditBodyWebsiteMax).optional(),
+  service: zod.string().min(1).max(submitAuditBodyServiceMax),
   spend: zod.string().min(1).max(submitAuditBodySpendMax),
   phone: zod.string().min(submitAuditBodyPhoneMin).max(submitAuditBodyPhoneMax),
   email: zod.string().email().max(submitAuditBodyEmailMax),

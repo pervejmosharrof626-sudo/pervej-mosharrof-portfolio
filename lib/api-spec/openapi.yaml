@@ -130,6 +130,10 @@ components:
         website:
           type: string
           maxLength: 300
+        service:
+          type: string
+          minLength: 1
+          maxLength: 200
         spend:
           type: string
           minLength: 1
@@ -149,6 +153,7 @@ components:
       required:
         - name
         - businessName
+        - service
         - spend
         - phone
         - email

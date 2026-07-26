@@ -59,6 +59,7 @@ export type AuditPayload = {
   name: string;
   businessName: string;
   website?: string;
+  service: string;
   spend: string;
   phone: string;
   email: string;
@@ -109,6 +110,7 @@ export async function sendAuditEmail(payload: AuditPayload): Promise<void> {
       ["Name", payload.name],
       ["Business", payload.businessName],
       ["Website", payload.website],
+      ["Service Interested In", payload.service],
       ["Email", payload.email],
       ["Phone", payload.phone],
       ["Monthly Ad Spend", payload.spend],
@@ -121,6 +123,7 @@ export async function sendAuditEmail(payload: AuditPayload): Promise<void> {
     `Name: ${payload.name}`,
     `Business: ${payload.businessName}`,
     payload.website ? `Website: ${payload.website}` : null,
+    `Service Interested In: ${payload.service}`,
     `Email: ${payload.email}`,
     `Phone: ${payload.phone}`,
     `Monthly Ad Spend: ${payload.spend}`,

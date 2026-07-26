@@ -21,6 +21,11 @@ export interface AuditRequest {
   website?: string;
   /**
    * @minLength 1
+   * @maxLength 200
+   */
+  service: string;
+  /**
+   * @minLength 1
    * @maxLength 100
    */
   spend: string;

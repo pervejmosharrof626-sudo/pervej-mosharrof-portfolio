@@ -9,6 +9,76 @@ import client02 from "@/assets/client-results/client-02.jpg";
 import client03 from "@/assets/client-results/client-03.jpg";
 import client04 from "@/assets/client-results/client-04.jpg";
 
+import pr01 from "@/assets/pdf-results/r01.jpg";
+import pr13 from "@/assets/pdf-results/r13.jpg";
+import pr18 from "@/assets/pdf-results/r18.jpg";
+import pr22 from "@/assets/pdf-results/r22.jpg";
+import pr29 from "@/assets/pdf-results/r29.jpg";
+import pr30 from "@/assets/pdf-results/r30.jpg";
+import pr31 from "@/assets/pdf-results/r31.jpg";
+import pr32 from "@/assets/pdf-results/r32.jpg";
+import pr33 from "@/assets/pdf-results/r33.jpg";
+import pr34 from "@/assets/pdf-results/r34.jpg";
+import pr35 from "@/assets/pdf-results/r35.jpg";
+import pr36 from "@/assets/pdf-results/r36.jpg";
+import pr37 from "@/assets/pdf-results/r37.jpg";
+import pr38 from "@/assets/pdf-results/r38.jpg";
+import pr39 from "@/assets/pdf-results/r39.jpg";
+import pr40 from "@/assets/pdf-results/r40.jpg";
+import pr41 from "@/assets/pdf-results/r41.jpg";
+import pr42 from "@/assets/pdf-results/r42.jpg";
+import pr43 from "@/assets/pdf-results/r43.jpg";
+import pr44 from "@/assets/pdf-results/r44.jpg";
+import pr45 from "@/assets/pdf-results/r45.jpg";
+import pr46 from "@/assets/pdf-results/r46.jpg";
+import pr47 from "@/assets/pdf-results/r47.jpg";
+import pr48 from "@/assets/pdf-results/r48.jpg";
+import pr49 from "@/assets/pdf-results/r49.jpg";
+import pr50 from "@/assets/pdf-results/r50.jpg";
+import pr51 from "@/assets/pdf-results/r51.jpg";
+import pr52 from "@/assets/pdf-results/r52.jpg";
+import pr53 from "@/assets/pdf-results/r53.jpg";
+import pr54 from "@/assets/pdf-results/r54.jpg";
+import pr55 from "@/assets/pdf-results/r55.jpg";
+import pr56 from "@/assets/pdf-results/r56.jpg";
+import pr57 from "@/assets/pdf-results/r57.jpg";
+import pr58 from "@/assets/pdf-results/r58.jpg";
+import pr59 from "@/assets/pdf-results/r59.jpg";
+import pr60 from "@/assets/pdf-results/r60.jpg";
+import pr61 from "@/assets/pdf-results/r61.jpg";
+import pr62 from "@/assets/pdf-results/r62.jpg";
+import pr63 from "@/assets/pdf-results/r63.jpg";
+import pr64 from "@/assets/pdf-results/r64.jpg";
+import pr65 from "@/assets/pdf-results/r65.jpg";
+import pr66 from "@/assets/pdf-results/r66.jpg";
+import pr67 from "@/assets/pdf-results/r67.jpg";
+import pr68 from "@/assets/pdf-results/r68.jpg";
+import pr69 from "@/assets/pdf-results/r69.jpg";
+import pr70 from "@/assets/pdf-results/r70.jpg";
+import pr71 from "@/assets/pdf-results/r71.jpg";
+import pr72 from "@/assets/pdf-results/r72.jpg";
+import pr73 from "@/assets/pdf-results/r73.jpg";
+import pr74 from "@/assets/pdf-results/r74.jpg";
+import pr75 from "@/assets/pdf-results/r75.jpg";
+import pr76 from "@/assets/pdf-results/r76.jpg";
+import pr77 from "@/assets/pdf-results/r77.jpg";
+import pr78 from "@/assets/pdf-results/r78.jpg";
+import pr79 from "@/assets/pdf-results/r79.jpg";
+import pr80 from "@/assets/pdf-results/r80.jpg";
+import pr81 from "@/assets/pdf-results/r81.jpg";
+import pr82 from "@/assets/pdf-results/r82.jpg";
+import pr83 from "@/assets/pdf-results/r83.jpg";
+import pr84 from "@/assets/pdf-results/r84.jpg";
+import pr85 from "@/assets/pdf-results/r85.jpg";
+import pr86 from "@/assets/pdf-results/r86.jpg";
+import pr87 from "@/assets/pdf-results/r87.jpg";
+import pr88 from "@/assets/pdf-results/r88.jpg";
+import pr89 from "@/assets/pdf-results/r89.jpg";
+import pr93 from "@/assets/pdf-results/r93.jpg";
+import pr94 from "@/assets/pdf-results/r94.jpg";
+import pr96 from "@/assets/pdf-results/r96.jpg";
+import pr99 from "@/assets/pdf-results/r99.jpg";
+
 export default function CaseStudies() {
   const caseStudies = [
     {
@@ -147,14 +217,14 @@ export default function CaseStudies() {
       {/* Real Client Screenshots */}
       <section className="py-24 bg-[#0a1020] border-t border-white/10">
         <div className="container mx-auto px-4 md:px-6">
-          <motion.div
-            className="max-w-5xl mx-auto"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="text-center mb-14">
+          <div className="max-w-6xl mx-auto">
+            <motion.div
+              className="text-center mb-14"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.6 }}
+            >
               <div className="inline-flex items-center rounded-full border border-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white/65 bg-white/5 mb-4">
                 Live Dashboard Proof
               </div>
@@ -164,45 +234,44 @@ export default function CaseStudies() {
               <p className="text-white/55 text-base max-w-xl mx-auto">
                 Unedited screenshots directly from Google Ads Manager — actual numbers from active campaigns managed by Pervej.
               </p>
-            </div>
+            </motion.div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4">
               {[
-                { img: client01, label: "Search Campaign", stats: "1,464 Impressions · 101 Clicks · $1,425 Spent" },
-                { img: client02, label: "All Campaigns Overview", stats: "23.4K Clicks · 1.8K Conversions · $3.96 Avg. CPC" },
-                { img: client03, label: "Performance Summary", stats: "29% Conv. Rate · 96 Conversions · $27.21 Cost/Conv." },
-                { img: client04, label: "Long-Term Campaign", stats: "233K Clicks · 35.2M Impressions · $0.41 Avg. CPC" },
-              ].map((item, i) => (
+                client01, client02, client03, client04,
+                pr01, pr13, pr18, pr22, pr29, pr30,
+                pr31, pr32, pr33, pr34, pr35, pr36, pr37, pr38, pr39, pr40,
+                pr41, pr42, pr43, pr44, pr45, pr46, pr47, pr48, pr49, pr50,
+                pr51, pr52, pr53, pr54, pr55, pr56, pr57, pr58, pr59, pr60,
+                pr61, pr62, pr63, pr64, pr65, pr66, pr67, pr68, pr69, pr70,
+                pr71, pr72, pr73, pr74, pr75, pr76, pr77, pr78, pr79, pr80,
+                pr81, pr82, pr83, pr84, pr85, pr86, pr87, pr88, pr89,
+                pr93, pr94, pr96, pr99,
+              ].map((src, i) => (
                 <motion.div
                   key={i}
-                  className="group relative rounded-xl overflow-hidden border border-white/10 bg-white/5 hover:border-white/25 transition-all duration-300"
+                  className="break-inside-avoid group relative overflow-hidden rounded-xl border border-white/10 hover:border-white/30 transition-all duration-300"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.5, delay: i * 0.1 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.4, delay: Math.min(i * 0.03, 0.5) }}
                 >
-                  <div className="relative overflow-hidden">
-                    <img
-                      src={item.img}
-                      alt={item.label}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  </div>
-                  <div className="px-5 py-4">
-                    <p className="font-semibold text-white text-sm mb-1">{item.label}</p>
-                    <p className="text-white/50 text-xs">{item.stats}</p>
-                  </div>
+                  <img
+                    src={src}
+                    alt={`Client campaign result ${i + 1}`}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </motion.div>
               ))}
             </div>
 
-            <p className="text-center text-white/35 text-xs mt-8">
-              Client identifiers blurred for confidentiality. Numbers are from real active accounts.
+            <p className="text-center text-white/30 text-xs mt-10">
+              Client identifiers are confidential. All numbers are from real, active Google Ads accounts.
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
