@@ -4,6 +4,11 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 
+import client01 from "@/assets/client-results/client-01.jpg";
+import client02 from "@/assets/client-results/client-02.jpg";
+import client03 from "@/assets/client-results/client-03.jpg";
+import client04 from "@/assets/client-results/client-04.jpg";
+
 export default function CaseStudies() {
   const caseStudies = [
     {
@@ -138,6 +143,68 @@ export default function CaseStudies() {
           </React.Fragment>
         ))}
       </div>
+
+      {/* Real Client Screenshots */}
+      <section className="py-24 bg-[#0a1020] border-t border-white/10">
+        <div className="container mx-auto px-4 md:px-6">
+          <motion.div
+            className="max-w-5xl mx-auto"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="text-center mb-14">
+              <div className="inline-flex items-center rounded-full border border-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white/65 bg-white/5 mb-4">
+                Live Dashboard Proof
+              </div>
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
+                Real Client Google Ads Results
+              </h2>
+              <p className="text-white/55 text-base max-w-xl mx-auto">
+                Unedited screenshots directly from Google Ads Manager — actual numbers from active campaigns managed by Pervej.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {[
+                { img: client01, label: "Search Campaign", stats: "1,464 Impressions · 101 Clicks · $1,425 Spent" },
+                { img: client02, label: "All Campaigns Overview", stats: "23.4K Clicks · 1.8K Conversions · $3.96 Avg. CPC" },
+                { img: client03, label: "Performance Summary", stats: "29% Conv. Rate · 96 Conversions · $27.21 Cost/Conv." },
+                { img: client04, label: "Long-Term Campaign", stats: "233K Clicks · 35.2M Impressions · $0.41 Avg. CPC" },
+              ].map((item, i) => (
+                <motion.div
+                  key={i}
+                  className="group relative rounded-xl overflow-hidden border border-white/10 bg-white/5 hover:border-white/25 transition-all duration-300"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.5, delay: i * 0.1 }}
+                >
+                  <div className="relative overflow-hidden">
+                    <img
+                      src={item.img}
+                      alt={item.label}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  </div>
+                  <div className="px-5 py-4">
+                    <p className="font-semibold text-white text-sm mb-1">{item.label}</p>
+                    <p className="text-white/50 text-xs">{item.stats}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+
+            <p className="text-center text-white/35 text-xs mt-8">
+              Client identifiers blurred for confidentiality. Numbers are from real active accounts.
+            </p>
+          </motion.div>
+        </div>
+      </section>
 
       {/* CTA */}
       <section className="py-24 bg-cta-mesh border-t border-white/10">
