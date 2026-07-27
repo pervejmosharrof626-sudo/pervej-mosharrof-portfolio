@@ -14,14 +14,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useSubmitAudit } from "@workspace/api-client-react";
 
 const SERVICES = [
-  "Free Google Ads Audit",
-  "Google Ads Campaign Setup",
-  "Ongoing Campaign Management",
-  "Keyword Research & Strategy",
-  "Conversion Tracking Setup",
-  "Landing Page Optimization",
-  "Performance Max Campaigns",
-  "Other / Not Sure Yet",
+  "Google Ads Campaign Audit — $100",
+  "Google Ads Campaign Setup — $150",
+  "Google Ads Campaign Management — $300/mo",
+  "Conversion Tracking Setup — $120",
+  "Landing Page Audit — $50",
 ] as const;
 
 const formSchema = z.object({

@@ -18,20 +18,17 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useSubmitAudit } from "@workspace/api-client-react";
 
 const SERVICES = [
-  "Free Google Ads Audit",
-  "Google Ads Campaign Setup",
-  "Ongoing Campaign Management",
-  "Keyword Research & Strategy",
-  "Conversion Tracking Setup",
-  "Landing Page Optimization",
-  "Performance Max Campaigns",
-  "Other / Not Sure Yet",
+  "Google Ads Campaign Audit — $100",
+  "Google Ads Campaign Setup — $150",
+  "Google Ads Campaign Management — $300/mo",
+  "Conversion Tracking Setup — $120",
+  "Landing Page Audit — $50",
 ] as const;
 
 const heroFormSchema = z.object({
   name: z.string().min(2, "Name required"),
   email: z.string().email("Valid email required"),
-  phone: z.string().min(7, "Phone required"),
+  phone: z.string().min(7, "Phone required").optional().or(z.literal("")),
   service: z.string().min(1, "Please select a service"),
 });
 type HeroFormValues = z.infer<typeof heroFormSchema>;
