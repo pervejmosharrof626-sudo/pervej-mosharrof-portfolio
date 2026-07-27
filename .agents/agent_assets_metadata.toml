@@ -1,8 +1,13 @@
 uploads = []
-outputs = []
 
 [[generated]]
 id = "xcVbSh3Cg8NTeD0_-wdq2"
 uri = "file://artifacts/portfolio/src/assets/pervej-portrait.png"
 type = "image"
 title = "generated_image"
+
+[[outputs]]
+id = "z7_JuT0SIyw_c6a8UWqPK"
+uri = "file://portfolio-dist.zip"
+type = "unspecified"
+title = "Portfolio — Production Build (ZIP)"
