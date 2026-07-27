@@ -156,7 +156,7 @@ export default function Home() {
                   ) : (
                     <>
                       <div className="mb-6">
-                        <h2 className="font-display text-xl font-bold text-white mb-1">Book a Free Strategy Call</h2>
+                        <h2 className="font-display text-xl font-bold text-white mb-1">Book a Consultancy Call</h2>
                         <p className="text-sm text-white/50">Fill in your details — I'll reach out within 24 hours.</p>
                       </div>
 
@@ -222,7 +222,7 @@ export default function Home() {
                           disabled={isSubmitting || submitAudit.isPending}
                           className="w-full h-12 text-base font-semibold bg-[var(--google-blue)] hover:bg-[var(--google-blue)]/90 text-white shadow-lg shadow-blue-500/20 mt-1"
                         >
-                          {isSubmitting || submitAudit.isPending ? "Sending…" : "Book My Free Call"}
+                          {isSubmitting || submitAudit.isPending ? "Sending…" : "Book My Consultancy Call"}
                           {!isSubmitting && !submitAudit.isPending && <ArrowRight className="ml-2 w-4 h-4" />}
                         </Button>
 
@@ -429,9 +429,9 @@ export default function Home() {
             <p className="text-base md:text-lg text-white/70 max-w-2xl mx-auto mb-8 md:mb-10">
               Book a free strategy call today. We'll analyze your current approach, identify missed opportunities, and map out a custom plan for your business. No obligations.
             </p>
-            <Link href="/free-audit">
+            <Link href="/contact">
               <Button size="lg" className="w-full sm:w-auto h-12 md:h-14 px-8 text-sm md:text-base font-semibold bg-[var(--google-blue)] hover:bg-[var(--google-blue)]/90 text-white shadow-lg shadow-blue-500/20">
-                Book a Free Strategy Call
+                Book Free Consultancy
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
             </Link>

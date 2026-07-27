@@ -363,7 +363,7 @@ export default function About() {
               <a href="https://calendly.com/pervejmosharrof626/new-meeting" target="_blank" rel="noopener noreferrer">
                 <Button size="lg" className="h-14 px-8 text-base font-semibold bg-[var(--google-blue)] hover:bg-[var(--google-blue)]/90 text-white shadow-lg shadow-blue-500/20 w-full sm:w-auto">
                   <CalendarCheck className="mr-2 w-5 h-5" />
-                  Book a Free Consultation
+                  Book Free Consultancy
                 </Button>
               </a>
               <Link href="/contact">

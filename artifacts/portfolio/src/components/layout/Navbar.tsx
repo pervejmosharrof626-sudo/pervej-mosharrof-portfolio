@@ -46,10 +46,10 @@ export function Navbar() {
             ))}
           </div>
           <Link
-            href="/free-audit"
+            href="/contact"
             className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-semibold ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-[var(--google-blue)] text-white hover:bg-[var(--google-blue)]/90 h-10 px-5 py-2 shadow-sm"
           >
-            Book a Free Strategy Call
+            Book Free Consultancy
           </Link>
         </nav>
 
@@ -77,11 +77,11 @@ export function Navbar() {
           ))}
           <div className="pt-4 border-t border-white/10">
             <Link
-              href="/free-audit"
+              href="/contact"
               className="w-full inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-semibold bg-[var(--google-blue)] text-white hover:bg-[var(--google-blue)]/90 h-10 px-4 py-2 shadow-sm"
               onClick={() => setIsOpen(false)}
             >
-              Book a Free Strategy Call
+              Book Free Consultancy
             </Link>
           </div>
         </div>

@@ -36,7 +36,7 @@ export function Footer() {
             <h4 className="font-medium text-sm uppercase tracking-wider text-white/60">Contact</h4>
             <ul className="space-y-2.5">
               <li><Link href="/contact" className="text-sm text-white/55 hover:text-white transition-colors">Contact Form</Link></li>
-              <li><Link href="/free-audit" className="text-sm text-[var(--google-blue)] font-medium hover:underline">Free Audit</Link></li>
+              <li><Link href="/contact" className="text-sm text-[var(--google-blue)] font-medium hover:underline">Book Consultancy</Link></li>
               <li><a href="https://www.linkedin.com/in/pervejmosharrof" target="_blank" rel="noreferrer" className="text-sm text-white/55 hover:text-white transition-colors">LinkedIn</a></li>
               <li><a href="https://wa.me/message/VQAMD2MMFLTHI1" target="_blank" rel="noreferrer" className="text-sm text-white/55 hover:text-white transition-colors">WhatsApp</a></li>
               <li><a href="https://calendly.com/pervejmosharrof626/new-meeting" target="_blank" rel="noreferrer" className="text-sm text-white/55 hover:text-white transition-colors">Calendly</a></li>

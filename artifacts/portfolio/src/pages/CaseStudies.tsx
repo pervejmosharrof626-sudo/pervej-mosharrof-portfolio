@@ -282,9 +282,9 @@ export default function CaseStudies() {
           <p className="text-lg text-white/65 max-w-2xl mx-auto mb-10">
             Let's find out if we're a good fit. Book a free strategy session to discuss your current campaigns and growth goals.
           </p>
-          <Link href="/free-audit">
+          <Link href="/contact">
             <Button size="lg" className="h-14 px-8 text-base font-semibold bg-[var(--google-blue)] hover:bg-[var(--google-blue)]/90 text-white shadow-lg shadow-blue-500/20">
-              Book a Free Strategy Call
+              Book Free Consultancy
               <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
           </Link>

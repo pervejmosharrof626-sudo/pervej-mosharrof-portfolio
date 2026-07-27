@@ -363,7 +363,7 @@ export default function Services() {
 
                         {/* CTA */}
                         <div className="mt-auto pt-2">
-                          <Link href={`/free-audit?service=${service.title}`}>
+                          <Link href="/contact">
                             <Button
                               size="lg"
                               className="w-full h-12 text-base font-semibold text-white shadow-lg"
@@ -455,9 +455,9 @@ export default function Services() {
               Book a free 30-minute strategy call. I'll review your situation and recommend exactly which service will move the needle fastest for your business.
             </p>
             <div className="pt-4">
-              <Link href="/free-audit">
+              <Link href="/contact">
                 <Button size="lg" className="h-13 px-8 text-base font-semibold bg-[var(--google-blue)] hover:bg-[var(--google-blue)]/90 text-white shadow-lg shadow-blue-500/20">
-                  Book a Free Strategy Call
+                  Book Free Consultancy
                   <ArrowRight className="ml-2 w-4 h-4" />
                 </Button>
               </Link>
