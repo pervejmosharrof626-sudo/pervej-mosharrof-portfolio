@@ -87,7 +87,7 @@ export default function Home() {
 
             {/* Left — portrait + text */}
             <motion.div
-              className="lg:col-span-7 flex flex-col space-y-6 text-center lg:text-left items-center lg:items-start order-2 lg:order-1"
+              className="lg:col-span-7 flex flex-col space-y-6 text-center lg:text-left items-center lg:items-start order-1"
               initial="hidden" animate="show" variants={fadeUp}
             >
               {/* Portrait (mobile: centered, desktop: inline with text) */}
@@ -131,11 +131,11 @@ export default function Home() {
 
             {/* Right — booking form */}
             <motion.div
-              className="lg:col-span-5 order-1 lg:order-2 w-full"
+              className="lg:col-span-5 order-2 w-full"
               initial="hidden" animate="show" variants={scaleIn}
               style={{ transitionDelay: "0.15s" }}
             >
-              <div className="bg-white/5 border border-white/15 rounded-2xl overflow-hidden shadow-2xl shadow-black/30 backdrop-blur-sm">
+              <div className="bg-white/5 border border-white/15 rounded-2xl overflow-hidden shadow-2xl shadow-black/30">
                 {/* colour bar */}
                 <div className="h-1 w-full flex">
                   <div className="flex-1 bg-[var(--google-blue)]" />
