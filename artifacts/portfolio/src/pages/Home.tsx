@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { ArrowRight, CheckCircle2, TrendingUp, Target, Search, BarChart3, Phone, Mail, User, Briefcase } from "lucide-react";
+import { ArrowRight, CheckCircle2, TrendingUp, Target, Search, BarChart3, Phone, Mail, User, Briefcase, Building2, Calendar } from "lucide-react";
 import portrait from "@/assets/pervej-portrait-opt.jpg";
 import result01 from "@/assets/results/result-01.jpg";
 import result02 from "@/assets/results/result-02.jpg";
@@ -25,13 +25,32 @@ const SERVICES = [
   "Landing Page Audit — $50",
 ] as const;
 
-const heroFormSchema = z.object({
-  name: z.string().min(2, "Name required"),
+const BUDGETS = [
+  "Under $500/mo",
+  "$500 – $1,000/mo",
+  "$1,000 – $3,000/mo",
+  "$3,000 – $10,000/mo",
+  "$10,000+/mo",
+] as const;
+
+/* ── Consultancy form schema ── */
+const consultSchema = z.object({
+  name:  z.string().min(2, "Name required"),
   email: z.string().email("Valid email required"),
-  phone: z.string().min(7, "Phone required").optional().or(z.literal("")),
-  service: z.string().min(1, "Please select a service"),
+  phone: z.string().optional().or(z.literal("")),
 });
-type HeroFormValues = z.infer<typeof heroFormSchema>;
+type ConsultValues = z.infer<typeof consultSchema>;
+
+/* ── Order form schema ── */
+const orderSchema = z.object({
+  name:    z.string().min(2, "Name required"),
+  service: z.string().min(1, "Please select a service"),
+  business: z.string().min(2, "Business name required"),
+  budget:  z.string().min(1, "Please select a budget"),
+  email:   z.string().email("Valid email required"),
+  phone:   z.string().min(7, "Phone number required"),
+});
+type OrderValues = z.infer<typeof orderSchema>;
 
 /* Shared animation variants — defined once, reused everywhere */
 const fadeUp = {
@@ -46,27 +65,52 @@ const scaleIn = {
 
 export default function Home() {
   const [, setLocation] = useLocation();
-  const [heroSubmitted, setHeroSubmitted] = useState(false);
+  const [activeTab, setActiveTab] = useState<"consult" | "order">("consult");
+  const [consultDone, setConsultDone] = useState(false);
+  const [orderDone, setOrderDone] = useState(false);
   const submitAudit = useSubmitAudit();
 
-  const { register, handleSubmit, setValue, formState: { errors, isSubmitting } } = useForm<HeroFormValues>({
-    resolver: zodResolver(heroFormSchema),
-    defaultValues: { name: "", email: "", phone: "", service: "" },
+  /* ── Consultancy form ── */
+  const consultForm = useForm<ConsultValues>({
+    resolver: zodResolver(consultSchema),
+    defaultValues: { name: "", email: "", phone: "" },
   });
 
-  const onHeroSubmit = async (data: HeroFormValues) => {
+  const onConsultSubmit = async (data: ConsultValues) => {
+    await submitAudit.mutateAsync({
+      data: {
+        name: data.name,
+        email: data.email,
+        phone: data.phone || "Not provided",
+        service: "Consultancy call request",
+        businessName: "Not specified",
+        spend: "Not specified",
+        challenge: "Consultancy booking via homepage form.",
+      },
+    });
+    setConsultDone(true);
+    setTimeout(() => setLocation("/thank-you"), 1800);
+  };
+
+  /* ── Order form ── */
+  const orderForm = useForm<OrderValues>({
+    resolver: zodResolver(orderSchema),
+    defaultValues: { name: "", service: "", business: "", budget: "", email: "", phone: "" },
+  });
+
+  const onOrderSubmit = async (data: OrderValues) => {
     await submitAudit.mutateAsync({
       data: {
         name: data.name,
         email: data.email,
         phone: data.phone,
         service: data.service,
-        businessName: "Not specified",
-        spend: "Not specified",
-        challenge: `Quick booking from homepage. Service: ${data.service}`,
+        businessName: data.business,
+        spend: data.budget,
+        challenge: `Service order from homepage. Service: ${data.service}`,
       },
     });
-    setHeroSubmitted(true);
+    setOrderDone(true);
     setTimeout(() => setLocation("/thank-you"), 1800);
   };
 
@@ -126,7 +170,7 @@ export default function Home() {
               </div>
             </motion.div>
 
-            {/* Right — booking form */}
+            {/* Right — dual-tab form card */}
             <motion.div
               className="lg:col-span-5 order-2 w-full"
               initial="hidden" animate="show" variants={scaleIn}
@@ -141,97 +185,203 @@ export default function Home() {
                   <div className="flex-1 bg-[var(--google-green)]" />
                 </div>
 
-                <div className="p-6 md:p-8">
-                  {heroSubmitted ? (
-                    <motion.div
-                      initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
-                      className="text-center py-6"
+                {/* Tab switcher */}
+                <div className="flex border-b border-white/10">
+                  {([
+                    { id: "consult", label: "Book Consultancy", icon: Calendar },
+                    { id: "order",   label: "Order a Service",  icon: Briefcase },
+                  ] as const).map((tab) => (
+                    <button
+                      key={tab.id}
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`flex-1 flex items-center justify-center gap-2 py-3.5 text-sm font-semibold transition-colors ${
+                        activeTab === tab.id
+                          ? "text-white border-b-2 border-[var(--google-blue)] bg-white/5"
+                          : "text-white/40 hover:text-white/70"
+                      }`}
                     >
-                      <div className="w-14 h-14 bg-[var(--google-green)]/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <CheckCircle2 className="w-7 h-7 text-[var(--google-green)]" />
-                      </div>
-                      <p className="font-display text-lg font-bold text-white mb-1">Request received!</p>
-                      <p className="text-sm text-white/50">Redirecting you now…</p>
-                    </motion.div>
-                  ) : (
-                    <>
-                      <div className="mb-6">
-                        <h2 className="font-display text-xl font-bold text-white mb-1">Book a Consultancy Call</h2>
-                        <p className="text-sm text-white/50">Fill in your details — I'll reach out within 24 hours.</p>
-                      </div>
+                      <tab.icon className="w-4 h-4" />
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
 
-                      <form onSubmit={handleSubmit(onHeroSubmit)} className="space-y-4">
-                        {/* Name */}
-                        <div className="space-y-1.5">
-                          <Label className="text-white/70 text-xs uppercase tracking-wide">Your Name <span className="text-red-400">*</span></Label>
-                          <div className="relative">
-                            <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 pointer-events-none" />
-                            <Input placeholder="John Doe" {...register("name")} className={`${inputCls(!!errors.name)} pl-9`} />
-                          </div>
-                          {errors.name && <p className="text-xs text-red-400">{errors.name.message}</p>}
-                        </div>
+                <div className="p-6 md:p-8">
+                  <AnimatePresence mode="wait">
 
-                        {/* Service dropdown */}
-                        <div className="space-y-1.5">
-                          <Label className="text-white/70 text-xs uppercase tracking-wide">Service You Need <span className="text-red-400">*</span></Label>
-                          <div className="relative">
-                            <Briefcase className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 pointer-events-none z-10" />
-                            <Select onValueChange={(val) => setValue("service", val, { shouldValidate: true })}>
-                              <SelectTrigger className={`bg-white/10 border-white/20 text-white focus:ring-[var(--google-blue)] h-11 pl-9 ${errors.service ? "border-red-500" : ""}`}>
-                                <SelectValue placeholder="Select a service…" />
-                              </SelectTrigger>
-                              <SelectContent className="bg-[#111827] border-white/20 text-white">
-                                {SERVICES.map((s) => (
-                                  <SelectItem key={s} value={s} className="focus:bg-white/10 focus:text-white">{s}</SelectItem>
-                                ))}
-                              </SelectContent>
-                            </Select>
-                          </div>
-                          {errors.service && <p className="text-xs text-red-400">{errors.service.message}</p>}
-                        </div>
-
-                        {/* Email + Phone */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                          <div className="space-y-1.5">
-                            <Label className="text-white/70 text-xs uppercase tracking-wide">Email <span className="text-red-400">*</span></Label>
-                            <div className="relative">
-                              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 pointer-events-none" />
-                              <Input type="email" placeholder="you@example.com" {...register("email")} className={`${inputCls(!!errors.email)} pl-9`} />
+                    {/* ── Consultancy tab ── */}
+                    {activeTab === "consult" && (
+                      <motion.div
+                        key="consult"
+                        initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 12 }}
+                        transition={{ duration: 0.2 }}
+                      >
+                        {consultDone ? (
+                          <div className="text-center py-6">
+                            <div className="w-14 h-14 bg-[var(--google-green)]/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                              <CheckCircle2 className="w-7 h-7 text-[var(--google-green)]" />
                             </div>
-                            {errors.email && <p className="text-xs text-red-400">{errors.email.message}</p>}
+                            <p className="font-display text-lg font-bold text-white mb-1">Request received!</p>
+                            <p className="text-sm text-white/50">Redirecting you now…</p>
                           </div>
-                          <div className="space-y-1.5">
-                            <Label className="text-white/70 text-xs uppercase tracking-wide">Phone <span className="text-red-400">*</span></Label>
-                            <div className="relative">
-                              <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 pointer-events-none" />
-                              <Input type="tel" placeholder="+1 555 000 0000" {...register("phone")} className={`${inputCls(!!errors.phone)} pl-9`} />
+                        ) : (
+                          <>
+                            <div className="mb-5">
+                              <h2 className="font-display text-lg font-bold text-white mb-0.5">Book a Consultancy Call</h2>
+                              <p className="text-sm text-white/50">Not sure where to start? Tell me a bit — I'll reach out within 24 hours.</p>
                             </div>
-                            {errors.phone && <p className="text-xs text-red-400">{errors.phone.message}</p>}
-                          </div>
-                        </div>
-
-                        {submitAudit.isError && (
-                          <p className="text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2">
-                            Something went wrong. Please try again or use WhatsApp.
-                          </p>
+                            <form onSubmit={consultForm.handleSubmit(onConsultSubmit)} className="space-y-4">
+                              {/* Name */}
+                              <div className="space-y-1.5">
+                                <Label className="text-white/70 text-xs uppercase tracking-wide">Your Name <span className="text-red-400">*</span></Label>
+                                <div className="relative">
+                                  <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 pointer-events-none" />
+                                  <Input placeholder="John Doe" {...consultForm.register("name")} className={`${inputCls(!!consultForm.formState.errors.name)} pl-9`} />
+                                </div>
+                                {consultForm.formState.errors.name && <p className="text-xs text-red-400">{consultForm.formState.errors.name.message}</p>}
+                              </div>
+                              {/* Email + Phone (optional) */}
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div className="space-y-1.5">
+                                  <Label className="text-white/70 text-xs uppercase tracking-wide">Email <span className="text-red-400">*</span></Label>
+                                  <div className="relative">
+                                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 pointer-events-none" />
+                                    <Input type="email" placeholder="you@example.com" {...consultForm.register("email")} className={`${inputCls(!!consultForm.formState.errors.email)} pl-9`} />
+                                  </div>
+                                  {consultForm.formState.errors.email && <p className="text-xs text-red-400">{consultForm.formState.errors.email.message}</p>}
+                                </div>
+                                <div className="space-y-1.5">
+                                  <Label className="text-white/70 text-xs uppercase tracking-wide">Phone <span className="text-white/30">(optional)</span></Label>
+                                  <div className="relative">
+                                    <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 pointer-events-none" />
+                                    <Input type="tel" placeholder="+1 555 000 0000" {...consultForm.register("phone")} className={`${inputCls()} pl-9`} />
+                                  </div>
+                                </div>
+                              </div>
+                              {submitAudit.isError && (
+                                <p className="text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2">Something went wrong. Please try again.</p>
+                              )}
+                              <Button type="submit" size="lg" disabled={consultForm.formState.isSubmitting || submitAudit.isPending}
+                                className="w-full h-12 text-base font-semibold bg-[var(--google-blue)] hover:bg-[var(--google-blue)]/90 text-white shadow-lg shadow-blue-500/20">
+                                {consultForm.formState.isSubmitting || submitAudit.isPending ? "Sending…" : "Book My Consultancy Call"}
+                                {!consultForm.formState.isSubmitting && !submitAudit.isPending && <ArrowRight className="ml-2 w-4 h-4" />}
+                              </Button>
+                              <p className="text-center text-xs text-white/30">No commitment · 24hr response guaranteed</p>
+                            </form>
+                          </>
                         )}
+                      </motion.div>
+                    )}
 
-                        <Button
-                          type="submit"
-                          size="lg"
-                          disabled={isSubmitting || submitAudit.isPending}
-                          className="w-full h-12 text-base font-semibold bg-[var(--google-blue)] hover:bg-[var(--google-blue)]/90 text-white shadow-lg shadow-blue-500/20 mt-1"
-                        >
-                          {isSubmitting || submitAudit.isPending ? "Sending…" : "Book My Consultancy Call"}
-                          {!isSubmitting && !submitAudit.isPending && <ArrowRight className="ml-2 w-4 h-4" />}
-                        </Button>
+                    {/* ── Order a Service tab ── */}
+                    {activeTab === "order" && (
+                      <motion.div
+                        key="order"
+                        initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }}
+                        transition={{ duration: 0.2 }}
+                      >
+                        {orderDone ? (
+                          <div className="text-center py-6">
+                            <div className="w-14 h-14 bg-[var(--google-green)]/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                              <CheckCircle2 className="w-7 h-7 text-[var(--google-green)]" />
+                            </div>
+                            <p className="font-display text-lg font-bold text-white mb-1">Order received!</p>
+                            <p className="text-sm text-white/50">Redirecting you now…</p>
+                          </div>
+                        ) : (
+                          <>
+                            <div className="mb-5">
+                              <h2 className="font-display text-lg font-bold text-white mb-0.5">Order a Service</h2>
+                              <p className="text-sm text-white/50">Know what you need? Fill in the details and I'll confirm within 24 hours.</p>
+                            </div>
+                            <form onSubmit={orderForm.handleSubmit(onOrderSubmit)} className="space-y-3.5">
+                              {/* Name */}
+                              <div className="space-y-1.5">
+                                <Label className="text-white/70 text-xs uppercase tracking-wide">Your Name <span className="text-red-400">*</span></Label>
+                                <div className="relative">
+                                  <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 pointer-events-none" />
+                                  <Input placeholder="John Doe" {...orderForm.register("name")} className={`${inputCls(!!orderForm.formState.errors.name)} pl-9`} />
+                                </div>
+                                {orderForm.formState.errors.name && <p className="text-xs text-red-400">{orderForm.formState.errors.name.message}</p>}
+                              </div>
+                              {/* Service */}
+                              <div className="space-y-1.5">
+                                <Label className="text-white/70 text-xs uppercase tracking-wide">Service <span className="text-red-400">*</span></Label>
+                                <div className="relative">
+                                  <Briefcase className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 pointer-events-none z-10" />
+                                  <Select onValueChange={(val) => orderForm.setValue("service", val, { shouldValidate: true })}>
+                                    <SelectTrigger className={`bg-white/10 border-white/20 text-white focus:ring-[var(--google-blue)] h-11 pl-9 ${orderForm.formState.errors.service ? "border-red-500" : ""}`}>
+                                      <SelectValue placeholder="Select a service…" />
+                                    </SelectTrigger>
+                                    <SelectContent className="bg-[#111827] border-white/20 text-white">
+                                      {SERVICES.map((s) => (
+                                        <SelectItem key={s} value={s} className="focus:bg-white/10 focus:text-white">{s}</SelectItem>
+                                      ))}
+                                    </SelectContent>
+                                  </Select>
+                                </div>
+                                {orderForm.formState.errors.service && <p className="text-xs text-red-400">{orderForm.formState.errors.service.message}</p>}
+                              </div>
+                              {/* Business + Budget */}
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div className="space-y-1.5">
+                                  <Label className="text-white/70 text-xs uppercase tracking-wide">Business Name <span className="text-red-400">*</span></Label>
+                                  <div className="relative">
+                                    <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 pointer-events-none" />
+                                    <Input placeholder="Acme Inc." {...orderForm.register("business")} className={`${inputCls(!!orderForm.formState.errors.business)} pl-9`} />
+                                  </div>
+                                  {orderForm.formState.errors.business && <p className="text-xs text-red-400">{orderForm.formState.errors.business.message}</p>}
+                                </div>
+                                <div className="space-y-1.5">
+                                  <Label className="text-white/70 text-xs uppercase tracking-wide">Monthly Ad Budget <span className="text-red-400">*</span></Label>
+                                  <Select onValueChange={(val) => orderForm.setValue("budget", val, { shouldValidate: true })}>
+                                    <SelectTrigger className={`bg-white/10 border-white/20 text-white focus:ring-[var(--google-blue)] h-11 ${orderForm.formState.errors.budget ? "border-red-500" : ""}`}>
+                                      <SelectValue placeholder="Budget range…" />
+                                    </SelectTrigger>
+                                    <SelectContent className="bg-[#111827] border-white/20 text-white">
+                                      {BUDGETS.map((b) => (
+                                        <SelectItem key={b} value={b} className="focus:bg-white/10 focus:text-white">{b}</SelectItem>
+                                      ))}
+                                    </SelectContent>
+                                  </Select>
+                                  {orderForm.formState.errors.budget && <p className="text-xs text-red-400">{orderForm.formState.errors.budget.message}</p>}
+                                </div>
+                              </div>
+                              {/* Email + Phone */}
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div className="space-y-1.5">
+                                  <Label className="text-white/70 text-xs uppercase tracking-wide">Email <span className="text-red-400">*</span></Label>
+                                  <div className="relative">
+                                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 pointer-events-none" />
+                                    <Input type="email" placeholder="you@example.com" {...orderForm.register("email")} className={`${inputCls(!!orderForm.formState.errors.email)} pl-9`} />
+                                  </div>
+                                  {orderForm.formState.errors.email && <p className="text-xs text-red-400">{orderForm.formState.errors.email.message}</p>}
+                                </div>
+                                <div className="space-y-1.5">
+                                  <Label className="text-white/70 text-xs uppercase tracking-wide">Phone <span className="text-red-400">*</span></Label>
+                                  <div className="relative">
+                                    <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 pointer-events-none" />
+                                    <Input type="tel" placeholder="+1 555 000 0000" {...orderForm.register("phone")} className={`${inputCls(!!orderForm.formState.errors.phone)} pl-9`} />
+                                  </div>
+                                  {orderForm.formState.errors.phone && <p className="text-xs text-red-400">{orderForm.formState.errors.phone.message}</p>}
+                                </div>
+                              </div>
+                              {submitAudit.isError && (
+                                <p className="text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2">Something went wrong. Please try again.</p>
+                              )}
+                              <Button type="submit" size="lg" disabled={orderForm.formState.isSubmitting || submitAudit.isPending}
+                                className="w-full h-12 text-base font-semibold bg-[var(--google-green)] hover:bg-[var(--google-green)]/90 text-white shadow-lg shadow-green-500/20">
+                                {orderForm.formState.isSubmitting || submitAudit.isPending ? "Sending…" : "Place My Order"}
+                                {!orderForm.formState.isSubmitting && !submitAudit.isPending && <ArrowRight className="ml-2 w-4 h-4" />}
+                              </Button>
+                              <p className="text-center text-xs text-white/30">Confirmed within 24 hours · Secure</p>
+                            </form>
+                          </>
+                        )}
+                      </motion.div>
+                    )}
 
-                        <p className="text-center text-xs text-white/30">
-                          Free · No obligation · 24hr response guaranteed
-                        </p>
-                      </form>
-                    </>
-                  )}
+                  </AnimatePresence>
                 </div>
               </div>
             </motion.div>
