@@ -10,7 +10,7 @@ import result01 from "@/assets/results/result-01.jpg";
 import result02 from "@/assets/results/result-02.jpg";
 import result03 from "@/assets/results/result-03.jpg";
 import result04 from "@/assets/results/result-04.jpg";
-import result05 from "@/assets/results/result-05.jpg";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -515,10 +515,9 @@ export default function Home() {
           {(() => {
             const items = [
               { src: result02, title: "Enterprise Search Account",       metrics: ["233K Clicks", "35.2M Impressions", "$94.2K Managed"],    accent: "var(--google-blue)" },
-              { src: result01, title: "High-Volume Lead Campaign",       metrics: ["52.3K Clicks", "6.1M Impressions", "£37.1K Managed"],    accent: "var(--google-red)" },
-              { src: result04, title: "Long-Term Performance Account",   metrics: ["23.4K Clicks", "1.8K Conversions", "$3.96 Avg. CPC"],    accent: "var(--google-yellow)" },
+              { src: result01, title: "High-Volume Lead Generation",     metrics: ["52.3K Clicks", "6.1M Impressions", "£37.1K Managed"],    accent: "var(--google-red)" },
+              { src: result04, title: "Long-Term ROAS Growth",           metrics: ["23.4K Clicks", "1.8K Conversions", "$3.96 Avg. CPC"],    accent: "var(--google-yellow)" },
               { src: result03, title: "Conversion-Focused Optimization", metrics: ["29% Conv. Rate", "96 Conversions", "$27.21 Cost/Conv."], accent: "var(--google-green)" },
-              { src: result05, title: "Lean Local Service Campaign",     metrics: ["101 Clicks", "1 Conversion", "$36.45 Daily Budget"],     accent: "var(--google-blue)" },
             ];
             return (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
