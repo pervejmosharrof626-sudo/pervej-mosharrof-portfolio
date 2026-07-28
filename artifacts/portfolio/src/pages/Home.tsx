@@ -48,7 +48,7 @@ const orderSchema = z.object({
   business: z.string().min(2, "Business name required"),
   budget:  z.string().min(1, "Please select a budget"),
   email:   z.string().email("Valid email required"),
-  phone:   z.string().min(7, "Phone number required"),
+  phone:   z.string().optional().or(z.literal("")),
 });
 type OrderValues = z.infer<typeof orderSchema>;
 
@@ -65,7 +65,8 @@ const scaleIn = {
 
 export default function Home() {
   const [, setLocation] = useLocation();
-  const [activeTab, setActiveTab] = useState<"consult" | "order">("consult");
+  const initialTab = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("form") === "order" ? "order" : "consult";
+  const [activeTab, setActiveTab] = useState<"consult" | "order">(initialTab);
   const [consultDone, setConsultDone] = useState(false);
   const [orderDone, setOrderDone] = useState(false);
   const submitAudit = useSubmitAudit();
@@ -103,7 +104,7 @@ export default function Home() {
       data: {
         name: data.name,
         email: data.email,
-        phone: data.phone,
+        phone: data.phone || "Not provided",
         service: data.service,
         businessName: data.business,
         spend: data.budget,
@@ -358,12 +359,11 @@ export default function Home() {
                                   {orderForm.formState.errors.email && <p className="text-xs text-red-400">{orderForm.formState.errors.email.message}</p>}
                                 </div>
                                 <div className="space-y-1.5">
-                                  <Label className="text-white/70 text-xs uppercase tracking-wide">Phone <span className="text-red-400">*</span></Label>
+                                  <Label className="text-white/70 text-xs uppercase tracking-wide">Phone <span className="text-white/30">(optional)</span></Label>
                                   <div className="relative">
                                     <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 pointer-events-none" />
-                                    <Input type="tel" placeholder="+1 555 000 0000" {...orderForm.register("phone")} className={`${inputCls(!!orderForm.formState.errors.phone)} pl-9`} />
+                                    <Input type="tel" placeholder="+1 555 000 0000" {...orderForm.register("phone")} className={`${inputCls()} pl-9`} />
                                   </div>
-                                  {orderForm.formState.errors.phone && <p className="text-xs text-red-400">{orderForm.formState.errors.phone.message}</p>}
                                 </div>
                               </div>
                               {submitAudit.isError && (

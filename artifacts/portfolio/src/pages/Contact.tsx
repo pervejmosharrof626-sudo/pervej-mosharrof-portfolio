@@ -4,26 +4,16 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useLocation } from "wouter";
-import { Mail, MessageCircle, Calendar, Linkedin, CheckCircle2, ArrowRight, Phone, User, Briefcase } from "lucide-react";
+import { Mail, MessageCircle, Calendar, Linkedin, CheckCircle2, ArrowRight, Phone, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useSubmitAudit } from "@workspace/api-client-react";
 
-const SERVICES = [
-  "Google Ads Campaign Audit — $100",
-  "Google Ads Campaign Setup — $150",
-  "Google Ads Campaign Management — $300/mo",
-  "Conversion Tracking Setup — $120",
-  "Landing Page Audit — $50",
-] as const;
-
 const formSchema = z.object({
-  name: z.string().min(2, "Name required"),
+  name:  z.string().min(2, "Name required"),
   email: z.string().email("Valid email required"),
-  phone: z.string().min(7, "Phone required").optional().or(z.literal("")),
-  service: z.string().min(1, "Please select a service"),
+  phone: z.string().optional().or(z.literal("")),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -44,9 +34,9 @@ export default function Contact() {
   const [, setLocation] = useLocation();
   const submitAudit = useSubmitAudit();
 
-  const { register, handleSubmit, setValue, formState: { errors, isSubmitting } } = useForm<FormValues>({
+  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
-    defaultValues: { name: "", email: "", phone: "", service: "" },
+    defaultValues: { name: "", email: "", phone: "" },
   });
 
   const onSubmit = async (data: FormValues) => {
@@ -57,10 +47,10 @@ export default function Contact() {
           name: data.name,
           email: data.email,
           phone: data.phone || "Not provided",
-          service: data.service,
+          service: "Consultancy call request",
           businessName: "Not specified",
           spend: "Not specified",
-          challenge: `Consultancy booking via contact page. Service: ${data.service}`,
+          challenge: "Consultancy booking via contact page.",
         },
       });
       window.dataLayer = window.dataLayer ?? [];
@@ -92,7 +82,7 @@ export default function Contact() {
               className="text-lg text-white/60 leading-relaxed"
               initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }}
             >
-              Ready to start? Select a service and I'll reach out within 24 hours to confirm the details.
+              Have a question or want to discuss your project? I'll get back to you within 24 hours.
             </motion.p>
           </div>
         </div>
@@ -151,7 +141,7 @@ export default function Contact() {
               </div>
             </motion.div>
 
-            {/* Right: booking form */}
+            {/* Right: consultancy form */}
             <motion.div
               className="lg:col-span-7"
               initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
@@ -173,7 +163,7 @@ export default function Contact() {
                       <div className="w-16 h-16 bg-[var(--google-green)]/20 rounded-full flex items-center justify-center mx-auto mb-5">
                         <CheckCircle2 className="w-8 h-8 text-[var(--google-green)]" />
                       </div>
-                      <p className="font-display text-xl font-bold text-white mb-1">Request received!</p>
+                      <p className="font-display text-xl font-bold text-white mb-1">Message received!</p>
                       <p className="text-sm text-white/50">Redirecting you now…</p>
                     </motion.div>
                   ) : (
@@ -194,25 +184,6 @@ export default function Contact() {
                           {errors.name && <p className="text-xs text-red-400">{errors.name.message}</p>}
                         </div>
 
-                        {/* Service */}
-                        <div className="space-y-1.5">
-                          <Label className="text-white/70 text-xs uppercase tracking-wide">Service Needed <span className="text-red-400">*</span></Label>
-                          <div className="relative">
-                            <Briefcase className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 pointer-events-none z-10" />
-                            <Select onValueChange={(val) => setValue("service", val, { shouldValidate: true })}>
-                              <SelectTrigger className={`bg-white/10 border-white/20 text-white focus:ring-[var(--google-blue)] h-11 pl-9 ${errors.service ? "border-red-500" : ""}`}>
-                                <SelectValue placeholder="Select a service…" />
-                              </SelectTrigger>
-                              <SelectContent className="bg-[#111827] border-white/20 text-white">
-                                {SERVICES.map((s) => (
-                                  <SelectItem key={s} value={s} className="focus:bg-white/10 focus:text-white">{s}</SelectItem>
-                                ))}
-                              </SelectContent>
-                            </Select>
-                          </div>
-                          {errors.service && <p className="text-xs text-red-400">{errors.service.message}</p>}
-                        </div>
-
                         {/* Email + Phone */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           <div className="space-y-1.5">
@@ -227,7 +198,7 @@ export default function Contact() {
                             <Label className="text-white/70 text-xs uppercase tracking-wide">Phone <span className="text-white/30">(optional)</span></Label>
                             <div className="relative">
                               <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 pointer-events-none" />
-                              <Input type="tel" placeholder="+1 555 000 0000" {...register("phone")} className={`${inputCls(!!errors.phone)} pl-9`} />
+                              <Input type="tel" placeholder="+1 555 000 0000" {...register("phone")} className={`${inputCls()} pl-9`} />
                             </div>
                           </div>
                         </div>
@@ -243,6 +214,7 @@ export default function Contact() {
                           className="w-full h-12 text-base font-semibold bg-[var(--google-blue)] hover:bg-[var(--google-blue)]/90 text-white shadow-lg shadow-blue-500/20 mt-1"
                         >
                           {isSubmitting || submitAudit.isPending ? "Sending…" : "Book My Consultancy Call"}
+                          {!isSubmitting && !submitAudit.isPending && <ArrowRight className="ml-2 w-4 h-4" />}
                         </Button>
                         <p className="text-center text-xs text-white/30">No commitment · 24hr response guaranteed</p>
                       </form>
