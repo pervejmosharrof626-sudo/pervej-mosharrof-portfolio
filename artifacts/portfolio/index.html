@@ -34,6 +34,36 @@
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-57FX7W95"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
+    <!--
+      Hidden forms for Netlify Forms detection at build time.
+      Netlify scans static HTML; these must exist here even though
+      the actual submissions are sent via AJAX from React.
+    -->
+    <form name="contact" data-netlify="true" hidden>
+      <input name="name" />
+      <input name="email" type="email" />
+      <input name="phone" />
+    </form>
+    <form name="consultancy" data-netlify="true" hidden>
+      <input name="name" />
+      <input name="email" type="email" />
+      <input name="phone" />
+    </form>
+    <form name="service-order" data-netlify="true" hidden>
+      <input name="name" />
+      <input name="email" type="email" />
+      <input name="phone" />
+      <input name="service" />
+      <input name="business" />
+      <input name="budget" />
+    </form>
+    <form name="audit-request" data-netlify="true" hidden>
+      <input name="name" />
+      <input name="email" type="email" />
+      <input name="phone" />
+      <input name="service" />
+    </form>
+
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

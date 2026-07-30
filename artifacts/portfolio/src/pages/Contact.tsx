@@ -8,14 +8,13 @@ import { Mail, MessageCircle, Calendar, Linkedin, CheckCircle2, ArrowRight, Phon
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useSubmitAudit } from "@workspace/api-client-react";
+import { submitForm } from "@/lib/formSubmit";
 
 const formSchema = z.object({
   name:  z.string().min(2, "Name required"),
   email: z.string().email("Valid email required"),
   phone: z.string().optional().or(z.literal("")),
 });
-
 type FormValues = z.infer<typeof formSchema>;
 
 const inputCls = (hasError?: boolean) =>
@@ -31,8 +30,8 @@ const contactMethods = [
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
   const [, setLocation] = useLocation();
-  const submitAudit = useSubmitAudit();
 
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -41,27 +40,22 @@ export default function Contact() {
 
   const onSubmit = async (data: FormValues) => {
     setSubmitError(null);
+    setSubmitting(true);
     try {
-      await submitAudit.mutateAsync({
-        data: {
-          name: data.name,
-          email: data.email,
-          phone: data.phone || "Not provided",
-          service: "Consultancy call request",
-          businessName: "Not specified",
-          spend: "Not specified",
-          challenge: "Consultancy booking via contact page.",
-        },
+      await submitForm({
+        formName: "contact",
+        name:  data.name,
+        email: data.email,
+        phone: data.phone || undefined,
       });
       window.dataLayer = window.dataLayer ?? [];
       window.dataLayer.push({ event: "contact_form_submitted", form_type: "consultancy", user_email: data.email });
       setSubmitted(true);
       setTimeout(() => setLocation("/thank-you"), 1800);
     } catch (err) {
-      setSubmitError(
-        (err as { data?: { error?: string } } | undefined)?.data?.error ??
-        (err instanceof Error ? err.message : "Something went wrong. Please try again.")
-      );
+      setSubmitError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -126,18 +120,16 @@ export default function Contact() {
               </div>
 
               <div className="bg-white/5 border border-white/10 rounded-xl p-6 space-y-3">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[var(--google-green)]" />
-                  <span className="text-sm text-white/75">Response within 24 hours</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[var(--google-green)]" />
-                  <span className="text-sm text-white/75">No commitment required</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[var(--google-green)]" />
-                  <span className="text-sm text-white/75">Focused on your specific goals</span>
-                </div>
+                {[
+                  "Response within 24 hours",
+                  "No commitment required",
+                  "Focused on your specific goals",
+                ].map((t) => (
+                  <div key={t} className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-[var(--google-green)]" />
+                    <span className="text-sm text-white/75">{t}</span>
+                  </div>
+                ))}
               </div>
             </motion.div>
 
@@ -154,6 +146,7 @@ export default function Contact() {
                   <div className="flex-1 bg-[var(--google-yellow)]" />
                   <div className="flex-1 bg-[var(--google-green)]" />
                 </div>
+
                 <div className="p-7 md:p-9">
                   {submitted ? (
                     <motion.div
@@ -173,10 +166,15 @@ export default function Contact() {
                         <p className="text-sm text-white/50">Fill in your details — I'll confirm within 24 hours.</p>
                       </div>
 
+                      {/* Hidden field for Netlify Forms AJAX */}
+                      <input type="hidden" name="form-name" value="contact" />
+
                       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                         {/* Name */}
                         <div className="space-y-1.5">
-                          <Label className="text-white/70 text-xs uppercase tracking-wide">Your Name <span className="text-red-400">*</span></Label>
+                          <Label className="text-white/70 text-xs uppercase tracking-wide">
+                            Your Name <span className="text-red-400">*</span>
+                          </Label>
                           <div className="relative">
                             <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 pointer-events-none" />
                             <Input placeholder="John Doe" {...register("name")} className={`${inputCls(!!errors.name)} pl-9`} />
@@ -187,7 +185,9 @@ export default function Contact() {
                         {/* Email + Phone */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           <div className="space-y-1.5">
-                            <Label className="text-white/70 text-xs uppercase tracking-wide">Email <span className="text-red-400">*</span></Label>
+                            <Label className="text-white/70 text-xs uppercase tracking-wide">
+                              Email <span className="text-red-400">*</span>
+                            </Label>
                             <div className="relative">
                               <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 pointer-events-none" />
                               <Input type="email" placeholder="you@example.com" {...register("email")} className={`${inputCls(!!errors.email)} pl-9`} />
@@ -195,7 +195,9 @@ export default function Contact() {
                             {errors.email && <p className="text-xs text-red-400">{errors.email.message}</p>}
                           </div>
                           <div className="space-y-1.5">
-                            <Label className="text-white/70 text-xs uppercase tracking-wide">Phone <span className="text-white/30">(optional)</span></Label>
+                            <Label className="text-white/70 text-xs uppercase tracking-wide">
+                              Phone <span className="text-white/30">(optional)</span>
+                            </Label>
                             <div className="relative">
                               <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 pointer-events-none" />
                               <Input type="tel" placeholder="+1 555 000 0000" {...register("phone")} className={`${inputCls()} pl-9`} />
@@ -204,17 +206,19 @@ export default function Contact() {
                         </div>
 
                         {submitError && (
-                          <p className="text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2">{submitError}</p>
+                          <p className="text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2">
+                            {submitError}
+                          </p>
                         )}
 
                         <Button
                           type="submit"
                           size="lg"
-                          disabled={isSubmitting || submitAudit.isPending}
+                          disabled={isSubmitting || submitting}
                           className="w-full h-12 text-base font-semibold bg-[var(--google-blue)] hover:bg-[var(--google-blue)]/90 text-white shadow-lg shadow-blue-500/20 mt-1"
                         >
-                          {isSubmitting || submitAudit.isPending ? "Sending…" : "Book My Consultancy Call"}
-                          {!isSubmitting && !submitAudit.isPending && <ArrowRight className="ml-2 w-4 h-4" />}
+                          {isSubmitting || submitting ? "Sending…" : "Book My Consultancy Call"}
+                          {!isSubmitting && !submitting && <ArrowRight className="ml-2 w-4 h-4" />}
                         </Button>
                         <p className="text-center text-xs text-white/30">No commitment · 24hr response guaranteed</p>
                       </form>

@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useSubmitAudit } from "@workspace/api-client-react";
+import { submitForm } from "@/lib/formSubmit";
 
 const SERVICES = [
   "Google Ads Campaign Audit — $100",
@@ -68,8 +68,11 @@ export default function Home() {
   const initialTab = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("form") === "order" ? "order" : "consult";
   const [activeTab, setActiveTab] = useState<"consult" | "order">(initialTab);
   const [consultDone, setConsultDone] = useState(false);
+  const [consultSubmitting, setConsultSubmitting] = useState(false);
+  const [consultError, setConsultError] = useState<string | null>(null);
   const [orderDone, setOrderDone] = useState(false);
-  const submitAudit = useSubmitAudit();
+  const [orderSubmitting, setOrderSubmitting] = useState(false);
+  const [orderError, setOrderError] = useState<string | null>(null);
 
   /* ── Consultancy form ── */
   const consultForm = useForm<ConsultValues>({
@@ -78,19 +81,22 @@ export default function Home() {
   });
 
   const onConsultSubmit = async (data: ConsultValues) => {
-    await submitAudit.mutateAsync({
-      data: {
-        name: data.name,
+    setConsultError(null);
+    setConsultSubmitting(true);
+    try {
+      await submitForm({
+        formName: "consultancy",
+        name:  data.name,
         email: data.email,
-        phone: data.phone || "Not provided",
-        service: "Consultancy call request",
-        businessName: "Not specified",
-        spend: "Not specified",
-        challenge: "Consultancy booking via homepage form.",
-      },
-    });
-    setConsultDone(true);
-    setTimeout(() => setLocation("/thank-you"), 1800);
+        phone: data.phone || undefined,
+      });
+      setConsultDone(true);
+      setTimeout(() => setLocation("/thank-you"), 1800);
+    } catch (err) {
+      setConsultError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    } finally {
+      setConsultSubmitting(false);
+    }
   };
 
   /* ── Order form ── */
@@ -100,19 +106,25 @@ export default function Home() {
   });
 
   const onOrderSubmit = async (data: OrderValues) => {
-    await submitAudit.mutateAsync({
-      data: {
-        name: data.name,
-        email: data.email,
-        phone: data.phone || "Not provided",
-        service: data.service,
-        businessName: data.business,
-        spend: data.budget,
-        challenge: `Service order from homepage. Service: ${data.service}`,
-      },
-    });
-    setOrderDone(true);
-    setTimeout(() => setLocation("/thank-you"), 1800);
+    setOrderError(null);
+    setOrderSubmitting(true);
+    try {
+      await submitForm({
+        formName: "service-order",
+        name:     data.name,
+        email:    data.email,
+        phone:    data.phone || undefined,
+        service:  data.service,
+        business: data.business,
+        budget:   data.budget,
+      });
+      setOrderDone(true);
+      setTimeout(() => setLocation("/thank-you"), 1800);
+    } catch (err) {
+      setOrderError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    } finally {
+      setOrderSubmitting(false);
+    }
   };
 
   const inputCls = (hasError?: boolean) =>
@@ -259,13 +271,13 @@ export default function Home() {
                                   </div>
                                 </div>
                               </div>
-                              {submitAudit.isError && (
-                                <p className="text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2">Something went wrong. Please try again.</p>
+                              {consultError && (
+                                <p className="text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2">{consultError}</p>
                               )}
-                              <Button type="submit" size="lg" disabled={consultForm.formState.isSubmitting || submitAudit.isPending}
+                              <Button type="submit" size="lg" disabled={consultForm.formState.isSubmitting || consultSubmitting}
                                 className="w-full h-12 text-base font-semibold bg-[var(--google-blue)] hover:bg-[var(--google-blue)]/90 text-white shadow-lg shadow-blue-500/20">
-                                {consultForm.formState.isSubmitting || submitAudit.isPending ? "Sending…" : "Book My Consultancy Call"}
-                                {!consultForm.formState.isSubmitting && !submitAudit.isPending && <ArrowRight className="ml-2 w-4 h-4" />}
+                                {consultForm.formState.isSubmitting || consultSubmitting ? "Sending…" : "Book My Consultancy Call"}
+                                {!consultForm.formState.isSubmitting && !consultSubmitting && <ArrowRight className="ml-2 w-4 h-4" />}
                               </Button>
                               <p className="text-center text-xs text-white/30">No commitment · 24hr response guaranteed</p>
                             </form>
@@ -366,13 +378,13 @@ export default function Home() {
                                   </div>
                                 </div>
                               </div>
-                              {submitAudit.isError && (
-                                <p className="text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2">Something went wrong. Please try again.</p>
+                              {orderError && (
+                                <p className="text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2">{orderError}</p>
                               )}
-                              <Button type="submit" size="lg" disabled={orderForm.formState.isSubmitting || submitAudit.isPending}
+                              <Button type="submit" size="lg" disabled={orderForm.formState.isSubmitting || orderSubmitting}
                                 className="w-full h-12 text-base font-semibold bg-[var(--google-green)] hover:bg-[var(--google-green)]/90 text-white shadow-lg shadow-green-500/20">
-                                {orderForm.formState.isSubmitting || submitAudit.isPending ? "Sending…" : "Place My Order"}
-                                {!orderForm.formState.isSubmitting && !submitAudit.isPending && <ArrowRight className="ml-2 w-4 h-4" />}
+                                {orderForm.formState.isSubmitting || orderSubmitting ? "Sending…" : "Place My Order"}
+                                {!orderForm.formState.isSubmitting && !orderSubmitting && <ArrowRight className="ml-2 w-4 h-4" />}
                               </Button>
                               <p className="text-center text-xs text-white/30">Confirmed within 24 hours · Secure</p>
                             </form>
