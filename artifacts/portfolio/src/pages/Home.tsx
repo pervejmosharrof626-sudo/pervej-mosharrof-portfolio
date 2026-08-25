@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { useForm } from "react-hook-form";
@@ -24,6 +24,8 @@ const SERVICES = [
   "Conversion Tracking Setup — $120",
   "Landing Page Audit — $50",
 ] as const;
+
+const SERVICE_ICONS = [Search, Briefcase, TrendingUp, BarChart3, Target];
 
 const BUDGETS = [
   "Under $500/mo",
@@ -73,6 +75,7 @@ export default function Home() {
   const [orderDone, setOrderDone] = useState(false);
   const [orderSubmitting, setOrderSubmitting] = useState(false);
   const [orderError, setOrderError] = useState<string | null>(null);
+  const formCardRef = useRef<HTMLDivElement>(null);
 
   /* ── Consultancy form ── */
   const consultForm = useForm<ConsultValues>({
@@ -129,6 +132,14 @@ export default function Home() {
 
   const inputCls = (hasError?: boolean) =>
     `bg-white/10 border-white/20 text-white placeholder:text-white/30 focus-visible:ring-[var(--google-blue)] focus-visible:border-[var(--google-blue)] h-11 ${hasError ? "border-red-500" : ""}`;
+
+  const handleOrderService = (service: string) => {
+    orderForm.setValue("service", service, { shouldValidate: true });
+    setActiveTab("order");
+    requestAnimationFrame(() => {
+      formCardRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  };
 
   return (
     <div className="flex flex-col w-full bg-[#0f172a]">
@@ -189,7 +200,7 @@ export default function Home() {
               initial="hidden" animate="show" variants={scaleIn}
               style={{ transitionDelay: "0.15s" }}
             >
-              <div className="bg-white/5 border border-white/15 rounded-2xl overflow-hidden shadow-2xl shadow-black/30">
+              <div ref={formCardRef} className="bg-white/5 border border-white/15 rounded-2xl overflow-hidden shadow-2xl shadow-black/30">
                 {/* colour bar */}
                 <div className="h-1 w-full flex">
                   <div className="flex-1 bg-[var(--google-blue)]" />
@@ -322,7 +333,7 @@ export default function Home() {
                                 <Label className="text-white/70 text-xs uppercase tracking-wide">Service <span className="text-red-400">*</span></Label>
                                 <div className="relative">
                                   <Briefcase className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 pointer-events-none z-10" />
-                                  <Select onValueChange={(val) => orderForm.setValue("service", val, { shouldValidate: true })}>
+                                  <Select value={orderForm.watch("service") || undefined} onValueChange={(val) => orderForm.setValue("service", val, { shouldValidate: true })}>
                                     <SelectTrigger className={`bg-white/10 border-white/20 text-white focus:ring-[var(--google-blue)] h-11 pl-9 ${orderForm.formState.errors.service ? "border-red-500" : ""}`}>
                                       <SelectValue placeholder="Select a service…" />
                                     </SelectTrigger>
@@ -398,6 +409,47 @@ export default function Home() {
               </div>
             </motion.div>
 
+          </div>
+        </div>
+      </section>
+
+      {/* ── Services ── */}
+      <section className="py-12 md:py-16 bg-[#0f172a] border-t border-white/10">
+        <div className="container mx-auto px-4 md:px-6">
+          <motion.div
+            className="text-center max-w-2xl mx-auto mb-8 md:mb-10"
+            initial="hidden" whileInView="show" viewport={{ once: true }} variants={fadeUp}
+          >
+            <h2 className="font-display text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-white mb-2">
+              Services &amp; Pricing
+            </h2>
+            <p className="text-sm md:text-base text-white/60">
+              Pick the service you need — click a card to jump straight to the order form.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 md:gap-4">
+            {SERVICES.map((s, i) => {
+              const [name, price] = s.split(" — ");
+              const Icon = SERVICE_ICONS[i] ?? Briefcase;
+              return (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => handleOrderService(s)}
+                  className="group text-left h-full bg-white/5 border border-white/10 rounded-xl p-4 hover:bg-white/[0.08] hover:border-[var(--google-blue)]/40 transition-colors card-lift"
+                >
+                  <div className="w-9 h-9 rounded-lg bg-[var(--google-blue)]/15 flex items-center justify-center mb-3">
+                    <Icon className="w-4 h-4 text-[var(--google-blue)]" />
+                  </div>
+                  <h3 className="font-display text-sm font-semibold text-white mb-1 leading-snug">{name}</h3>
+                  <p className="text-base font-bold text-[var(--google-green)] mb-2">{price}</p>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-white/50 group-hover:text-white transition-colors">
+                    Order Now <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
