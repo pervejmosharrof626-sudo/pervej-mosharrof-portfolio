@@ -1,11 +1,12 @@
 [build]
   # Set PORT + BASE_PATH so the Vite config doesn't throw
-  command = "pnpm install && PORT=3000 BASE_PATH=/ pnpm --filter @workspace/portfolio run build"
+  # corepack enable/prepare ensures the pnpm binary exists even when the build image doesn't provision it up front
+  command = "corepack enable && corepack prepare pnpm@10 --activate && pnpm install && PORT=3000 BASE_PATH=/ pnpm --filter @workspace/portfolio run build"
   publish  = "artifacts/portfolio/dist/public"
 
 [build.environment]
   NODE_VERSION    = "20"
-  PNPM_VERSION    = "9"
+  PNPM_VERSION    = "10"
   BASE_PATH       = "/"
   PORT            = "3000"
 
